@@ -63,6 +63,7 @@ button.secondary{background:#222;color:#fff;border:1px solid #444}
 <h2>🎙️ Voice Dream</h2>
 <p style="color:#aaa">Way 1: Record live &nbsp;|&nbsp; Way 2: Upload WhatsApp VN</p>
 <div class="row"><button id="recBtn">🎙️ Start Recording</button><button class="secondary" id="stopBtn">⏹️ STOP</button></div>
+<div class="row"><button class="secondary" id="fixMicBtn">🔧 Fix Mic / Reset</button></div>
 <div class="status" id="recStatus">Not recording</div>
 <audio id="audioPlay" controls style="width:100%;display:none"></audio>
 <div class="uploadBox"><b style="font-size:19px">📂 Upload Voice Note</b><p style="color:#aaa">WhatsApp, mp3, m4a, wav, ogg, opus, webm</p><input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.aac,.mp4"><div class="fileInfo" id="fileInfo">No file chosen yet</div><div class="row" style="justify-content:center"><button id="uploadTranscribeBtn">📝 Transcribe Uploaded File</button></div></div>
@@ -110,9 +111,17 @@ function startBrowserSpeech(){
   if(!SR) return false;
   speechText=''; speechRec=new SR(); speechRec.continuous=true; speechRec.interimResults=true; speechRec.lang='en-US';
   speechRec.onresult=(e)=>{ let t=''; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; speechText=t; $('dreamText').value=t; };
+  speechRec.onerror=()=>{};
   try{ speechRec.start(); return true; }catch(e){ return false; }
 }
 function stopBrowserSpeech(){ if(speechRec){ try{ speechRec.stop(); }catch(e){} speechRec=null; } }
+function killMic(){
+  isRecording=false;
+  if(mediaRecorder && mediaRecorder.state!=='inactive'){ try{ mediaRecorder.stop(); }catch(e){} }
+  if(micStream){ try{ micStream.getTracks().forEach(t=>{ try{t.stop();}catch(e){} try{t.enabled=false;}catch(e){} }); }catch(e){} micStream=null; }
+  stopBrowserSpeech();
+  $('recBtn').textContent='🎙️ Start Recording';
+}
 async function transcribeBlob(blob, fileName){
   if(!blob) return alert('Record or Upload first');
   setMode('thinking','Transcribing…');
@@ -123,27 +132,32 @@ async function transcribeBlob(blob, fileName){
     const j = await res.json();
     const text = j.text || j.answer || j.reply || '';
     if(text){ $('dreamText').value=text; setMode('online','● Online • Groq Whisper'); $('recStatus').textContent='✅ Done - Here is your TEXT below. Edit then Save.'; return; }
-    throw new Error(j.error||'No text - '+JSON.stringify(j));
+    throw new Error(j.error||'No text');
   }catch(e){
     if(speechText){ $('dreamText').value=speechText; setMode('offline','● Phone • Offline transcription'); $('recStatus').textContent='✅ Done via phone (offline) - Edit then Save.'; return; }
     setMode('offline','● Phone • Offline - transcription failed'); $('recStatus').textContent='❌ Error: '+e.message; alert('Transcribe error: '+e.message);
   }
 }
-// FIXED RECORD + STOP
 $('recBtn').onclick=async()=>{
-  if(isRecording){ alert('Already recording - press STOP'); return; }
+  killMic();
+  await new Promise(r=>setTimeout(r,300));
   try{
     micStream = await navigator.mediaDevices.getUserMedia({audio:true});
     chunks = [];
-    mediaRecorder = new MediaRecorder(micStream);
+    let mime = '';
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm')) mime='audio/webm';
+    else if(window.MediaRecorder && MediaRecorder.isTypeSupported('audio/mp4')) mime='audio/mp4';
+    else if(window.MediaRecorder && MediaRecorder.isTypeSupported('audio/ogg')) mime='audio/ogg';
+    mediaRecorder = mime ? new MediaRecorder(micStream,{mimeType:mime}) : new MediaRecorder(micStream);
     mediaRecorder.ondataavailable = e => { if(e.data.size > 0) chunks.push(e.data); };
     mediaRecorder.onstop = ()=>{
-      isRecording = false;
-      $('recBtn').textContent='🎙️ Start Recording';
-      if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream=null; }
+      const wasRecording = isRecording;
+      isRecording=false;
+      if(micStream){ micStream.getTracks().forEach(t=>{ try{t.stop();}catch(e){} }); micStream=null; }
       stopBrowserSpeech();
+      $('recBtn').textContent='🎙️ Start Recording';
       if(chunks.length === 0){ $('recStatus').textContent='❌ No audio captured - try again'; return; }
-      lastBlob = new Blob(chunks,{type:'audio/webm'}); lastFile=null; lastFileName='dream.webm';
+      lastBlob = new Blob(chunks,{type:mime||'audio/webm'}); lastFile=null; lastFileName='dream.webm';
       const url=URL.createObjectURL(lastBlob); const a=$('audioPlay'); a.src=url; a.style.display='block';
       $('recStatus').textContent='✅ Stopped! Transcribing now...';
       transcribeBlob(lastBlob, lastFileName);
@@ -154,14 +168,19 @@ $('recBtn').onclick=async()=>{
     setMode('thinking','Listening…');
     $('recStatus').textContent='🔴 Recording... speak now - press STOP when done';
     $('recBtn').textContent='🔴 Recording...';
-  }catch(e){ alert('Mic permission needed - allow Mic in Chrome'); }
+  }catch(e){
+    killMic();
+    alert('Mic blocked: '+e.message);
+    $('recStatus').textContent='❌ Mic blocked - close WhatsApp & try in Chrome';
+  }
 };
 $('stopBtn').onclick=()=>{
-  if(!isRecording || !mediaRecorder){ alert('Not recording right now'); return; }
+  if(!isRecording || !mediaRecorder){ killMic(); $('recStatus').textContent='Mic reset. Press Start again.'; return; }
   $('recStatus').textContent='⏹️ Stopping...';
-  try{ if(mediaRecorder.state !== 'inactive') mediaRecorder.stop(); }
-  catch(e){ isRecording=false; if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream=null; } stopBrowserSpeech(); $('recStatus').textContent='✅ Stopped'; }
+  try{ if(mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else killMic(); }
+  catch(e){ killMic(); }
 };
+$('fixMicBtn').onclick=()=>{ killMic(); $('recStatus').textContent='Mic released. Press Start again.'; };
 $('transcribeBtn').onclick=()=>transcribeBlob(lastBlob, lastFileName);
 $('fileInput').onchange=(e)=>{
   const f=e.target.files[0]; if(!f) return;
