@@ -5,88 +5,229 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wavelord Dreaming</title>
 <style>
-  body { background:#0a0a12; color:white; font-family:sans-serif; text-align:center; padding:20px; }
-  button { padding:16px 24px; font-size:18px; border-radius:12px; border:none; margin:10px; }
-  #recordBtn { background:#ff3b5c; color:white; }
-  #recordBtn.recording { background:#22c55e; }
-  #output { margin-top:20px; background:#1a1a2e; padding:16px; border-radius:12px; text-align:left; min-height:100px; white-space:pre-wrap; }
+  *{box-sizing:border-box}
+  body{margin:0;background:#07070f;color:#fff;font-family:system-ui,sans-serif;overflow-x:hidden}
+  /* MENU */
+  .nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:12px 14px;background:rgba(10,10,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff22}
+  .nav b{font-size:18px}
+  .nav button{background:#1a1a2e;color:#fff;border:1px solid #ffffff22;padding:8px 12px;border-radius:999px;cursor:pointer}
+  .nav button.active{background:#7c3aed}
+  .spacer{flex:1}
+  .moonMiniBtn{background:none;border:none;font-size:22px;cursor:pointer}
+  /* HERO */
+  .hero{text-align:center;padding:22px 16px 8px;background:radial-gradient(600px 300px at 50% 0%,#7c3aed55,transparent),linear-gradient(180deg,#14142b,#07070f)}
+  .hero img.moon{width:110px;height:110px;object-fit:cover;border-radius:50%;box-shadow:0 0 40px #a78bfa;cursor:pointer}
+  .hero h1{margin:10px 0 4px;font-size:32px}
+  .hero p{opacity:.75;margin:0 0 14px}
+  .pill{margin:6px;padding:12px 18px;border-radius:999px;border:none;font-size:16px;cursor:pointer}
+  #recordBtn{background:#ff3b5c;color:#fff;font-size:18px;padding:14px 26px}
+  #recordBtn.recording{background:#22c55e}
+  #miniBtn{background:#1e1e35;color:#fff;border:1px solid #ffffff33}
+  /* CARDS */
+  .wrap{max-width:520px;margin:0 auto;padding:14px}
+  .card{background:#15152a;border:1px solid #ffffff1a;border-radius:18px;padding:14px;margin:12px 0}
+  .card h3{margin:0 0 8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row button{background:#2a2a45;color:#fff;border:1px solid #ffffff22;padding:9px 12px;border-radius:10px;cursor:pointer}
+  .row button.primary{background:#7c3aed}
+  #output{white-space:pre-wrap;background:#0f0f1f;padding:12px;border-radius:12px;min-height:60px}
+  input,textarea{width:100%;background:#0f0f1f;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:11px}
+  .dreamItem{background:#0f0f1f;border:1px solid #ffffff1a;border-radius:14px;padding:10px;margin:8px 0}
+  .dreamItem small{opacity:.6}
+  /* BUDDY */
+  #buddy{position:fixed;right:14px;bottom:14px;z-index:50;text-align:center;cursor:pointer}
+  #buddy img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid #a78bfa;box-shadow:0 8px 30px #000}
+  #buddy span{display:block;font-size:12px;background:#000000aa;padding:4px 8px;border-radius:999px;margin-top:2px}
+  #buddyChat{position:fixed;right:14px;bottom:100px;width:min(92vw,360px);z-index:51;background:#15152a;border:1px solid #ffffff33;border-radius:18px;padding:12px;display:none}
+  #buddyChat.open{display:block}
+  #buddyLog{max-height:220px;overflow:auto;background:#0f0f1f;border-radius:12px;padding:10px;white-space:pre-wrap;margin-bottom:8px;font-size:14px}
+  /* MINI MOON MODE */
+  body.mini .nav, body.mini .hero, body.mini .wrap{display:none}
+  #miniMoon{position:fixed;left:14px;bottom:14px;z-index:60;display:none;text-align:center}
+  body.mini #miniMoon{display:block}
+  body.mini #buddy{bottom:110px}
+  #miniMoon img{width:78px;height:78px;object-fit:cover;border-radius:50%;box-shadow:0 0 30px #a78bfa;cursor:pointer}
+  #miniMoon .miniBtns{display:flex;gap:6px;margin-top:6px}
+  #miniMoon button{background:#1a1a2e;color:#fff;border:1px solid #ffffff33;padding:8px 10px;border-radius:999px;cursor:pointer;font-size:12px}
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
-  <h1>🌊 Wavelord Dreaming</h1>
-  <p>Tap Record, talk, tap Stop.</p>
 
-  <button id="recordBtn">● RECORD</button>
-  <button id="askBtn">ASK AI</button>
+<!-- MENU BAR -->
+<div class="nav">
+  <b>🌊 Wavelord</b>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('dreams',this)">Dreams</button>
+  <button onclick="showPage('record',this)">Record</button>
+  <button onclick="openBuddy()">Pillow 💤</button>
+  <div class="spacer"></div>
+  <button class="moonMiniBtn" onclick="enterMini()" title="Minimize to Moon">🌙</button>
+</div>
 
-  <div id="output">Ready...</div>
+<!-- LANDING -->
+<div id="page-home">
+  <div class="hero">
+    <img class="moon" src="moon.png" onclick="enterMini()" alt="Moon - minimize">
+    <h1>Wavelord Dreaming</h1>
+    <p>Tap Record. Talk. Your pillow remembers your dreams.</p>
+    <button id="recordBtn" class="pill" onclick="toggleRecord()">● RECORD</button>
+    <button id="miniBtn" class="pill" onclick="enterMini()">🌙 Minimize to Moon</button>
+    <div class="card" style="text-align:left"><div id="output">Ready... Tap RECORD and talk about your dream.</div></div>
+  </div>
+  <div class="wrap">
+    <div class="card"><h3>✨ How it works</h3><p style="opacity:.8">1. Record dream &nbsp; 2. It saves in app &nbsp; 3. Transcribe &nbsp; 4. Ask Pillow AI what it means</p></div>
+    <div class="card"><h3>💤 Pillow Buddy</h3><p style="opacity:.8">Your Pillow AI floats with you — even when minimized. Tap the pillow bottom-right to chat.</p></div>
+  </div>
+</div>
+
+<!-- DREAMS / SAVED -->
+<div id="page-dreams" class="hidden">
+  <div class="wrap">
+    <div class="card"><h3>🌙 Saved Dreams</h3><p style="opacity:.7">All recordings stay in this app. Tap Transcribe, then Ask AI.</p><div id="dreamList"></div></div>
+  </div>
+</div>
+
+<!-- RECORD PAGE -->
+<div id="page-record" class="hidden">
+  <div class="wrap">
+    <div class="card"><h3>🎙️ Record a Dream</h3><p style="opacity:.7">Speak freely. It saves automatically.</p><button class="pill" style="background:#ff3b5c;color:#fff" onclick="toggleRecord()">● RECORD / ■ STOP</button><div id="output2" style="margin-top:10px;white-space:pre-wrap;opacity:.9">Ready...</div></div>
+  </div>
+</div>
+
+<!-- FLOATING PILLOW BUDDY -->
+<div id="buddy" onclick="openBuddy()">
+  <img src="pillow.png" alt="Pillow Buddy">
+  <span>💤 Pillow AI</span>
+</div>
+
+<div id="buddyChat">
+  <b>💤 Pillow — Dream AI</b> <button style="float:right;background:none;border:none;color:#fff;cursor:pointer" onclick="openBuddy()">✕</button>
+  <div id="buddyLog">Hi, I'm Pillow. Tell me a dream and I'll interpret it warmly. ✨</div>
+  <input id="buddyInput" placeholder="Tell Pillow your dream...">
+  <div class="row" style="margin-top:8px"><button class="primary" onclick="askBuddy()">Ask Pillow</button><button onclick="askBuddyFromLast()">Use Last Transcription</button></div>
+</div>
+
+<!-- MINI MOON -->
+<div id="miniMoon">
+  <img src="moon.png" onclick="exitMini()" alt="Tap to return">
+  <div style="font-size:12px;background:#000000aa;padding:4px 8px;border-radius:999px">Tap moon to return</div>
+  <div class="miniBtns">
+    <button onclick="exitMini()">↩ App</button>
+    <button onclick="toggleRecord()">● Record</button>
+    <button onclick="openBuddy()">💤 Pillow</button>
+  </div>
+  <div id="miniStatus" style="font-size:12px;margin-top:6px;opacity:.8"></div>
+</div>
 
 <script>
-let mediaRecorder, chunks = [], isRecording = false;
-const recordBtn = document.getElementById('recordBtn');
-const output = document.getElementById('output');
+let mediaRecorder, chunks=[], isRecording=false, lastText="";
+let dreams = JSON.parse(localStorage.getItem('wavelord_dreams')||'[]');
 
-recordBtn.onclick = async () => {
-  if (!isRecording) {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaRecorder = new MediaRecorder(stream);
-      chunks = [];
-      mediaRecorder.ondataavailable = e => chunks.push(e.data);
-      mediaRecorder.onstop = sendAudio;
-      mediaRecorder.start();
-      isRecording = true;
-      recordBtn.textContent = '■ STOP';
-      recordBtn.classList.add('recording');
-      output.textContent = 'Listening...';
-    } catch (err) {
-      output.textContent = 'Mic blocked: ' + err.message + '\nAllow mic permission in browser / app settings.';
-    }
+function showPage(name, btn){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  ['home','dreams','record'].forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('hidden', p!==name);
+  });
+  if(name==='dreams') renderDreams();
+}
+function enterMini(){ document.body.classList.add('mini'); }
+function exitMini(){ document.body.classList.remove('mini'); showPage('home'); }
+function openBuddy(){ document.getElementById('buddyChat').classList.toggle('open'); }
+function setOutput(t){
+  document.getElementById('output').textContent=t;
+  const o2=document.getElementById('output2'); if(o2) o2.textContent=t;
+  document.getElementById('miniStatus').textContent=t.slice(0,60);
+}
+
+async function toggleRecord(){
+  if(!isRecording){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRecorder=new MediaRecorder(stream); chunks=[];
+      mediaRecorder.ondataavailable=e=>chunks.push(e.data);
+      mediaRecorder.onstop=sendAudio;
+      mediaRecorder.start(); isRecording=true;
+      document.getElementById('recordBtn').textContent='■ STOP'; document.getElementById('recordBtn').classList.add('recording');
+      setOutput('Listening... Speak your dream...');
+    }catch(err){ setOutput('Mic blocked: '+err.message); }
   } else {
-    mediaRecorder.stop();
-    isRecording = false;
-    recordBtn.textContent = '● RECORD';
-    recordBtn.classList.remove('recording');
-    output.textContent = 'Transcribing...';
+    mediaRecorder.stop(); isRecording=false;
+    document.getElementById('recordBtn').textContent='● RECORD'; document.getElementById('recordBtn').classList.remove('recording');
+    setOutput('Transcribing...');
   }
-};
+}
 
-async function sendAudio() {
-  const blob = new Blob(chunks, { type: 'audio/webm' });
-  const reader = new FileReader();
-  reader.readAsDataURL(blob);
-  reader.onloadend = async () => {
-    try {
-      // MUST be this exact path - Codex DEBUG 12
-      const res = await fetch('/.netlify/functions/transcribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ audio: reader.result })
-      });
-      const data = await res.json();
-      output.textContent = 'You said: ' + (data.text || data.transcript || JSON.stringify(data));
-    } catch (err) {
-      output.textContent = 'Transcribe failed: ' + err.message;
-    }
+async function sendAudio(){
+  const blob=new Blob(chunks,{type:'audio/webm'});
+  const reader=new FileReader(); reader.readAsDataURL(blob);
+  reader.onloadend=async()=>{
+    // SAVE to app first
+    const id=Date.now();
+    dreams.unshift({id, date:new Date().toLocaleString(), audio:reader.result, text:'', ai:''});
+    localStorage.setItem('wavelord_dreams', JSON.stringify(dreams));
+    renderDreams();
+    try{
+      const res=await fetch('/.netlify/functions/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:reader.result})});
+      const data=await res.json();
+      const text=data.text||data.transcript||JSON.stringify(data);
+      lastText=text;
+      // update saved dream
+      dreams[0].text=text; localStorage.setItem('wavelord_dreams', JSON.stringify(dreams)); renderDreams();
+      setOutput('You said: '+text+'\n\nSaved! Go to Dreams > Ask AI or tap Pillow.');
+    }catch(err){ setOutput('Transcribe failed: '+err.message); }
   };
 }
 
-document.getElementById('askBtn').onclick = async () => {
-  const text = output.textContent.replace('You said: ', '');
-  if (!text || text === 'Ready...') { output.textContent = 'Record something first.'; return; }
-  output.textContent = 'Asking AI...';
-  try {
-    const res = await fetch('/.netlify/functions/ai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
-    });
-    const data = await res.json();
-    output.textContent = 'AI: ' + (data.reply || data.text || JSON.stringify(data));
-  } catch (err) {
-    output.textContent = 'AI failed: ' + err.message;
-  }
-};
+function renderDreams(){
+  const el=document.getElementById('dreamList');
+  if(!dreams.length){ el.innerHTML='<p style="opacity:.6">No dreams yet. Record one!</p>'; return; }
+  el.innerHTML=dreams.map((d,i)=>`
+    <div class="dreamItem">
+      <small>${d.date}</small><br>
+      <b>${d.text ? d.text.slice(0,120) : 'Audio saved - not transcribed yet'}</b>
+      ${d.ai ? `<div style="margin-top:6px;opacity:.9">💤 Pillow: ${d.ai.slice(0,200)}</div>` : ''}
+      <div class="row" style="margin-top:8px">
+        <button onclick="playDream(${i})">▶ Play</button>
+        <button onclick="transcribeDream(${i})">Transcribe</button>
+        <button class="primary" onclick="askAiDream(${i})">Ask Pillow AI</button>
+        <button onclick="deleteDream(${i})">🗑</button>
+      </div>
+    </div>`).join('');
+}
+function playDream(i){ const a=new Audio(dreams[i].audio); a.play(); }
+async function transcribeDream(i){
+  setOutput('Transcribing saved dream...');
+  try{
+    const res=await fetch('/.netlify/functions/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:dreams[i].audio})});
+    const data=await res.json(); dreams[i].text=data.text||JSON.stringify(data); lastText=dreams[i].text;
+    localStorage.setItem('wavelord_dreams', JSON.stringify(dreams)); renderDreams(); setOutput('You said: '+dreams[i].text);
+  }catch(e){ setOutput('Failed: '+e.message); }
+}
+async function askAiDream(i){
+  const text=dreams[i].text || lastText;
+  if(!text){ setOutput('Transcribe first.'); return; }
+  setOutput('Asking Pillow AI...');
+  try{
+    const res=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    const data=await res.json(); const reply=data.reply||data.text||JSON.stringify(data);
+    dreams[i].ai=reply; localStorage.setItem('wavelord_dreams', JSON.stringify(dreams)); renderDreams();
+    setOutput('AI: '+reply);
+    document.getElementById('buddyLog').textContent+='\n\nPillow: '+reply;
+  }catch(e){ setOutput('AI failed: '+e.message); }
+}
+function deleteDream(i){ dreams.splice(i,1); localStorage.setItem('wavelord_dreams', JSON.stringify(dreams)); renderDreams(); }
+async function askBuddy(){
+  const input=document.getElementById('buddyInput'); const msg=input.value.trim(); if(!msg) return;
+  document.getElementById('buddyLog').textContent+='\n\nYou: '+msg; input.value='';
+  try{
+    const res=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});
+    const data=await res.json(); document.getElementById('buddyLog').textContent+='\n\nPillow: '+(data.reply||data.text);
+  }catch(e){ document.getElementById('buddyLog').textContent+='\n\nPillow failed: '+e.message; }
+}
+function askBuddyFromLast(){ document.getElementById('buddyInput').value=lastText|| (dreams[0]?.text||''); openBuddy(); }
+renderDreams();
 </script>
 </body>
 </html>
