@@ -12,6 +12,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -23,14 +28,39 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Create Android project from website (Capacitor)
+        run: |
+          # Put web files in www/ for Capacitor
+          mkdir -p www
+          cp index.html www/ 2>/dev/null || true
+          cp -r *.png *.js *.json www/ 2>/dev/null || true
+          cp -r netlify www/ 2>/dev/null || true
+          ls -la www/
+
+          # Init Capacitor if not already there
+          if [ ! -f package.json ]; then
+            npm init -y
+          fi
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
+            npx cap init "Wavelord Dreaming" com.wavelord.dreaming --web-dir=www
+          fi
+
+          # Add Android if not already there - this CREATES gradlew
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Build APK
-        run: ./gradlew assembleDebug --stacktrace
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
