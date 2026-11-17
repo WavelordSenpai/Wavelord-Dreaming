@@ -35,10 +35,14 @@ button.secondary{background:#222;color:#fff;border:1px solid #444}
 .status{color:#b7a6ff;margin:10px 0}
 .uploadBox{border:2px dashed #b7a6ff;border-radius:12px;padding:14px;text-align:center;margin-top:12px;background:#11111f}
 .fileInfo{color:#aaa;font-size:14px;margin-top:8px}
+#modeBadge{font-size:11px;color:#aaa;display:flex;align-items:center;gap:6px;margin:2px 0 8px;opacity:.85}
+#modeDot{width:8px;height:8px;border-radius:50%;background:#888;display:inline-block}
+#modeBadge.online #modeDot{background:#4ade80;box-shadow:0 0 6px #4ade80}
+#modeBadge.offline #modeDot{background:#fbbf24;box-shadow:0 0 6px #fbbf24}
+#modeBadge.thinking #modeDot{background:#b7a6ff}
 </style>
 </head>
 <body>
-
 <div id="sidebarOverlay"></div>
 <div id="sidebar">
 <h2>☰ Menu</h2>
@@ -48,80 +52,31 @@ button.secondary{background:#222;color:#fff;border:1px solid #444}
 <button onclick="showSection('ai')">✨ Ask Dream AI</button>
 <button onclick="closeMenu()" style="background:#b7a6ff;color:#111">Close Menu</button>
 </div>
-
-<header>
-<button id="menuBtn">☰</button>
-<h1>Wavelord <span>Dreaming</span></h1>
-</header>
-<p style="color:#aaa;margin-top:0">Record, Upload, Transcribe, Save. Find it anytime.</p>
-
+<header><button id="menuBtn">☰</button><h1>Wavelord <span>Dreaming</span></h1></header>
+<div id="modeBadge"><span id="modeDot"></span><span id="modeText">Ready</span></div>
+<p style="color:#aaa;margin-top:0">Record, Upload, Transcribe, Save. Find it anytime. Free.</p>
 <div class="card">
 <h2>🎙️ Voice Dream - 2 Ways</h2>
-<p style="color:#aaa">Way 1: Record live &nbsp;|&nbsp; Way 2: Upload existing voice note</p>
-<div class="row">
-<button id="recBtn">🎙️ Start Recording</button>
-<button class="secondary" id="stopBtn">⏹️ Stop & Transcribe</button>
-</div>
+<p style="color:#aaa">Way 1: Record live | Way 2: Upload existing voice note</p>
+<div class="row"><button id="recBtn">🎙️ Start Recording</button><button class="secondary" id="stopBtn">⏹️ Stop & Transcribe</button></div>
 <div class="status" id="recStatus">Not recording</div>
 <audio id="audioPlay" controls style="width:100%;display:none"></audio>
-
-<div class="uploadBox">
-<b>📂 Upload Existing Voice Note</b>
-<p style="color:#aaa;margin:6px 0">WhatsApp voice note, recorder file, mp3, m4a, wav, ogg, webm</p>
-<input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.aac,.mp4" style="border:0;background:transparent">
-<div class="fileInfo" id="fileInfo">No file chosen yet</div>
-<div class="row" style="justify-content:center">
-<button id="uploadTranscribeBtn">📝 Transcribe Uploaded File</button>
+<div class="uploadBox"><b>📂 Upload Existing Voice Note</b><p style="color:#aaa;margin:6px 0">WhatsApp voice note, mp3, m4a, wav, ogg, webm</p><input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.aac,.mp4" style="border:0;background:transparent"><div class="fileInfo" id="fileInfo">No file chosen yet</div><div class="row" style="justify-content:center"><button id="uploadTranscribeBtn">📝 Transcribe Uploaded File</button></div></div>
+<div class="row"><button class="secondary" id="transcribeBtn">📝 Transcribe Into Text</button><button id="saveVoiceBtn">💾 Save Voice Note</button></div>
 </div>
-</div>
-
-<div class="row">
-<button class="secondary" id="transcribeBtn">📝 Transcribe Into Text</button>
-<button id="saveVoiceBtn">💾 Save Voice Note</button>
-</div>
-</div>
-
-<div class="card">
-<h2>📖 Dream Diary - Text Form</h2>
-<input id="dreamTitle" placeholder="Dream title">
-<textarea id="dreamText" placeholder="Your dream will appear here as TEXT after you record OR upload..."></textarea>
-<div class="row">
-<button id="saveTextBtn">💾 Save Text / Save Notes</button>
-<button class="secondary" id="askAiBtn">✨ Ask Dream AI</button>
-</div>
-<p style="color:#888;font-size:14px">Every save gets accurate date + time stamp automatically.</p>
-</div>
-
-<div class="card" id="sec-all">
-<h2>🌙 My Dreams - Menu Access</h2>
-<div id="dreamList"></div>
-</div>
-
-<div class="card" id="sec-ai">
-<h2>✨ Dream AI</h2>
-<div id="aiBox">Ask me about your dream - meaning, symbols, feelings. I learn from what you tell me.</div>
-<div class="row">
-<input id="aiInput" placeholder="Ask about this dream...">
-<button id="aiSend">Send</button>
-</div>
-</div>
-
-<div id="bubbleWrap">
-<div class="bubble" id="aiBubble"><img src="pillow.png" alt="Dream AI"></div>
-<div class="bubble" id="moonBubble"><img src="moon.png" alt="Minimize"></div>
-</div>
-
-<div id="aiPanel">
-<b>🌙 Dream AI</b>
-<p style="color:#aaa">Tell me more and I will understand your dreams better.</p>
-<div class="row"><button id="panelAsk">Ask AI About Last Dream</button><button class="secondary" id="panelClose">Close</button></div>
-</div>
-
+<div class="card"><h2>📖 Dream Diary - Text Form</h2><input id="dreamTitle" placeholder="Dream title"><textarea id="dreamText" placeholder="Your dream will appear here as TEXT after you record OR upload..."></textarea><div class="row"><button id="saveTextBtn">💾 Save Text / Save Notes</button><button class="secondary" id="askAiBtn">✨ Ask Dream AI</button></div><p style="color:#888;font-size:14px">Every save gets accurate date + time stamp automatically.</p></div>
+<div class="card" id="sec-all"><h2>🌙 My Dreams - Menu Access</h2><div id="dreamList"></div></div>
+<div class="card" id="sec-ai"><h2>✨ Dream AI</h2><div id="aiBox">Ask me about your dream - meaning, symbols, feelings.</div><div class="row"><input id="aiInput" placeholder="Ask about this dream..."><button id="aiSend">Send</button></div></div>
+<div id="bubbleWrap"><div class="bubble" id="aiBubble"><img src="pillow.png" alt="Dream AI"></div><div class="bubble" id="moonBubble"><img src="moon.png" alt="Minimize"></div></div>
+<div id="aiPanel"><b>🌙 Dream AI</b><p style="color:#aaa">Tell me more and I will understand your dreams better.</p><div class="row"><button id="panelAsk">Ask AI About Last Dream</button><button class="secondary" id="panelClose">Close</button></div></div>
 <script>
 let dreams = JSON.parse(localStorage.getItem('wavelord_dreams')||'[]');
-let lastBlob=null, lastFile=null, mediaRecorder=null, chunks=[];
+let lastBlob=null, lastFile=null, lastFileName='dream.webm', mediaRecorder=null, chunks=[];
 let currentFilter='all';
+let speechRec=null, speechText='';
 const $=id=>document.getElementById(id);
+function setMode(mode, text){ const badge=$('modeBadge'); badge.className=''; badge.id='modeBadge'; badge.classList.add(mode); $('modeText').textContent=text; }
+setMode('','Ready');
 function stamp(){ return new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}); }
 function render(){
   let list = dreams;
@@ -140,56 +95,68 @@ function showSection(f){ currentFilter=f; render(); closeMenu(); document.getEle
 function closeMenu(){ $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('show'); }
 $('menuBtn').onclick=()=>{ $('sidebar').classList.add('open'); $('sidebarOverlay').classList.add('show'); };
 $('sidebarOverlay').onclick=closeMenu;
-async function transcribeBlob(blob, fileName){
-  $('recStatus').textContent='📝 Transcribing into TEXT... please wait';
-  const fd=new FormData(); fd.append('audio',blob, fileName || 'dream.webm');
-  try{
-    const r=await fetch('/.netlify/functions/transcribe',{method:'POST',body:fd});
-    const j=await r.json();
-    if(j.text){ $('dreamText').value=j.text; $('recStatus').textContent='✅ Done - Here is your TEXT form below. Edit then Save.'; }
-    else $('recStatus').textContent='Transcription empty - try a clearer file or type it';
-  }catch(e){ $('recStatus').textContent='Transcription failed - check Netlify function. You can still type it.'; }
+function blobToBase64(blob){ return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=()=>resolve(r.result.split(',')[1]); r.onerror=reject; r.readAsDataURL(blob); }); }
+function startBrowserSpeech(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return false;
+  speechText=''; speechRec=new SR(); speechRec.continuous=true; speechRec.interimResults=true; speechRec.lang='en-US';
+  speechRec.onresult=(e)=>{ let t=''; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; speechText=t; $('dreamText').value=t; };
+  try{ speechRec.start(); return true; }catch(e){ return false; }
 }
-// Live recording
+function stopBrowserSpeech(){ if(speechRec){ try{ speechRec.stop(); }catch(e){} } }
+async function transcribeBlob(blob, fileName, useFallbackText){
+  if(!blob && !useFallbackText) return alert('Record or Upload first');
+  setMode('thinking','Transcribing…');
+  $('recStatus').textContent='📝 Transcribing into TEXT... please wait';
+  try{
+    const audioBase64 = await blobToBase64(blob);
+    const res = await fetch('/.netlify/functions/transcribe',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ audioBase64, filename: fileName || 'dream.webm' }) });
+    const j = await res.json();
+    const text = j.text || j.answer || j.reply || '';
+    if(text){ $('dreamText').value=text; setMode('online','● Online • Groq Whisper'); $('recStatus').textContent='✅ Done - Here is your TEXT form below. Edit then Save.'; return; }
+    throw new Error(j.error||'No text');
+  }catch(e){
+    if(speechText){ $('dreamText').value=speechText; setMode('offline','● Phone • Offline transcription'); $('recStatus').textContent='✅ Done via phone (offline) - Edit then Save.'; return; }
+    setMode('offline','● Phone • Offline - transcription failed'); $('recStatus').textContent='❌ Transcribe error: '+e.message;
+  }
+}
 $('recBtn').onclick=async()=>{
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
     mediaRecorder=new MediaRecorder(stream); chunks=[];
     mediaRecorder.ondataavailable=e=>chunks.push(e.data);
-    mediaRecorder.onstop=()=>{ lastBlob=new Blob(chunks,{type:'audio/webm'}); lastFile=null; const url=URL.createObjectURL(lastBlob); const a=$('audioPlay'); a.src=url; a.style.display='block'; transcribeBlob(lastBlob,'live-recording.webm'); };
-    mediaRecorder.start(); $('recStatus').textContent='🔴 Recording... speak your dream now';
+    mediaRecorder.onstop=()=>{ lastBlob=new Blob(chunks,{type:'audio/webm'}); lastFile=null; lastFileName='dream.webm'; const url=URL.createObjectURL(lastBlob); const a=$('audioPlay'); a.src=url; a.style.display='block'; stopBrowserSpeech(); transcribeBlob(lastBlob, lastFileName, true); };
+    mediaRecorder.start(); startBrowserSpeech(); setMode('thinking','Listening…'); $('recStatus').textContent='🔴 Recording... speak your dream now';
   }catch(e){ alert('Mic permission needed'); }
 };
 $('stopBtn').onclick=()=>{ if(mediaRecorder) mediaRecorder.stop(); };
-$('transcribeBtn').onclick=()=>{ if(lastBlob) transcribeBlob(lastBlob,'last.webm'); else if(lastFile) transcribeBlob(lastFile,lastFile.name); else alert('Record or Upload first'); };
-// Upload existing voice note - THIS IS THE NEW PART
+$('transcribeBtn').onclick=()=>transcribeBlob(lastBlob, lastFileName, true);
 $('fileInput').onchange=(e)=>{
   const f=e.target.files[0]; if(!f) return;
-  lastFile=f; lastBlob=f;
-  $('fileInfo').textContent='📂 Loaded: '+f.name+' - '+(f.size/1024).toFixed(0)+' KB - Ready to transcribe';
+  lastFile=f; lastBlob=f; lastFileName=f.name;
+  $('fileInfo').textContent='📂 Loaded: '+f.name+' - '+(f.size/1024).toFixed(0)+' KB';
   const url=URL.createObjectURL(f); const a=$('audioPlay'); a.src=url; a.style.display='block';
-  $('recStatus').textContent='📂 File loaded. Tap Transcribe Uploaded File to turn it into TEXT';
-  // Auto transcribe on upload too
-  transcribeBlob(f, f.name);
+  $('recStatus').textContent='📂 File loaded. Transcribing now...';
+  transcribeBlob(f, f.name, false);
 };
-$('uploadTranscribeBtn').onclick=()=>{ if(lastFile) transcribeBlob(lastFile, lastFile.name); else alert('Choose a voice note file first'); };
-// Save
+$('uploadTranscribeBtn').onclick=()=>transcribeBlob(lastBlob, lastFileName, false);
 $('saveVoiceBtn').onclick=()=>{
   if(!$('dreamText').value.trim() && !lastBlob) return alert('Record or Upload first');
-  dreams.push({title:$('dreamTitle').value||'Voice Dream',text:$('dreamText').value||'[Voice Note]',date:stamp(),type:'voice',fileName: lastFile ? lastFile.name : 'live-recording'});
+  dreams.push({title:$('dreamTitle').value||'Voice Dream',text:$('dreamText').value||'[Voice Note]',date:stamp(),type:'voice',fileName:lastFileName});
   localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); render(); alert('Voice Note Saved - '+stamp());
 };
 $('saveTextBtn').onclick=()=>{
   if(!$('dreamText').value.trim()) return alert('Write or transcribe first');
-  dreams.push({title:$('dreamTitle').value||'Text Dream',text:$('dreamText').value,date:stamp(),type:'text',fileName: lastFile ? lastFile.name : ''});
+  dreams.push({title:$('dreamTitle').value||'Text Dream',text:$('dreamText').value,date:stamp(),type:'text',fileName:lastFileName});
   localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); $('dreamTitle').value=''; $('dreamText').value=''; render(); alert('Text Saved - '+stamp());
 };
 async function askAI(prompt){
+  setMode('thinking','Dream AI • Online');
   $('aiBox').textContent='Dream AI is thinking...';
   try{
     const r=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
-    const j=await r.json(); $('aiBox').textContent=j.reply||j.text||JSON.stringify(j);
-  }catch(e){ $('aiBox').textContent='AI could not connect.'; }
+    const j=await r.json(); $('aiBox').textContent=j.reply||j.text||j.answer||JSON.stringify(j); setMode('online','● Online • Groq');
+  }catch(e){ $('aiBox').textContent='AI could not connect.'; setMode('offline','● Phone • Offline'); }
 }
 $('askAiBtn').onclick=()=>askAI('Interpret this dream and explain symbols: '+$('dreamText').value);
 $('aiSend').onclick=()=>{ const v=$('aiInput').value; if(v) askAI(v); };
