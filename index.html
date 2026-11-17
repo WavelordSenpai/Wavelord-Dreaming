@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<title>Wavelord Dreaming</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0A0A0A;color:#fff;font-family:Inter,Arial,sans-serif;height:100vh;height:100dvh;overflow:hidden}
+#app{display:flex;height:100vh;height:100dvh}
+#sidebar{width:72px;background:#111;border-right:1px solid #222;display:flex;flex-direction:column;align-items:center;padding:12px 6px;gap:10px;z-index:20}
+.toolBtn{width:56px;height:56px;border-radius:14px;border:1px solid #333;background:#1E1E1E;color:#fff;font-size:20px;cursor:pointer}
+.toolBtn.active{background:#FFD700;color:#000;border-color:#FFD700}
+.toolBtn span{display:block;font-size:8px;font-weight:900;margin-top:2px}
+#minBtn{margin-top:auto;background:#FFD700;color:#000;border:0;padding:10px 6px;border-radius:999px;font-weight:900;font-size:10px;cursor:pointer}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(circle at 50% 20%, #1A1505 0%, #0A0A0A 70%)}
+#topbar{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+#topbar h1{font-size:18px}#topbar h1 span{color:#FFD700}
+#content{flex:1;overflow-y:auto;padding:0 16px 16px}
+.card{background:#1E1E1E;border:1px solid #333;border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin-bottom:6px}.card p{font-size:12px;color:#BBB;line-height:1.5}
+#dreamText{width:100%;min-height:140px;background:#111;color:#fff;border:1px solid #555;border-radius:12px;padding:12px;font-size:14px;line-height:1.6;resize:vertical}
+.btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:12px 16px;border-radius:999px;border:0;font-weight:900;font-size:13px;cursor:pointer}
+.btn-gold{background:#FFD700;color:#000}.btn-dark{background:#222;color:#fff;border:1px solid #555}.btn-red{background:#FF4757;color:#fff}
+#status{font-size:12px;color:#FFD700;margin-top:8px;min-height:16px}
+#transcript{white-space:pre-wrap;font-size:14px;line-height:1.7;background:#111;border:1px solid #FFD700;border-radius:12px;padding:12px;margin-top:10px;display:none}
+#transcript.show{display:block}
+.dreamItem{background:#111;border:1px solid #333;border-radius:12px;padding:10px;font-size:13px;line-height:1.5;margin-bottom:8px}
+.dreamItem small{color:#888}
+input[type=file]{display:none}
+#buddyWrap{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:180px;z-index:99999;text-align:center}
+body.mini-mode #app{display:none}body.mini-mode #buddyWrap{display:block}body.mini-mode{background:transparent}
+#buddy{font-size:80px;cursor:pointer}
+#buddyLabel{background:#FFD700;color:#000;font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;display:inline-block;margin-top:4px}
+#miniBtns{display:flex;gap:4px;justify-content:center;margin-top:8px;background:rgba(0,0,0,.8);border-radius:999px;padding:4px}
+#miniBtns button{border:0;border-radius:999px;padding:8px 10px;font-weight:900;font-size:11px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar">
+    <div style="font-size:28px">🌊</div>
+    <button class="toolBtn active" onclick="showTab('record',this)">🎙️<span>RECORD</span></button>
+    <button class="toolBtn" onclick="showTab('upload',this)">📁<span>UPLOAD</span></button>
+    <button class="toolBtn" onclick="showTab('dreams',this)">💭<span>DREAMS</span></button>
+    <button class="toolBtn" onclick="showTab('wisdom',this)">📖<span>WISDOM</span></button>
+    <button id="minBtn" onclick="tryMinimize(event)">— MINIMIZE</button>
+  </div>
+  <div id="main">
+    <div id="topbar"><div><h1>Wavelord <span>Dreaming</span> 💭</h1><small>Record • Transcribe • Remember</small></div><button class="btn btn-dark" onclick="tryMinimize(event)">— Mini Buddy</button></div>
+    <div id="content">
+      <div class="card" id="tab-record">
+        <h2>🎙️ Record Your Dream</h2><p>Tap Record, talk. Groq Whisper transcribes it. Then Analyze.</p>
+        <textarea id="dreamText" placeholder="Your transcribed dream will appear here... Or type it manually here."></textarea>
+        <div class="btnRow">
+          <button class="btn btn-gold" id="recBtn" onclick="toggleRecord()">● Start Recording</button>
+          <button class="btn btn-dark" onclick="analyzeDream()">✨ Analyze with Groq</button>
+          <button class="btn btn-dark" onclick="saveDream()">💾 Save Dream</button>
+          <button class="btn btn-red" onclick="clearText()">Clear</button>
+        </div>
+        <div id="status">Ready. Groq Whisper ready.</div>
+        <div id="transcript"></div>
+      </div>
+      <div class="card" id="tab-upload" style="display:none">
+        <h2>📁 Upload Old Voice Notes</h2><p>WhatsApp voice notes, phone recordings, anything. Pick a file — it transcribes the same way.</p>
+        <div class="btnRow"><button class="btn btn-gold" onclick="document.getElementById('fileInput').click()">Choose Audio File</button><input type="file" id="fileInput" accept="audio/*,.opus,.mp3,.m4a,.wav,.ogg,.webm" onchange="uploadFile(this)"></div>
+        <div id="uploadStatus" style="font-size:12px;color:#FFD700;margin-top:8px"></div>
+      </div>
+      <div class="card" id="tab-dreams" style="display:none"><h2>💭 Saved Dreams</h2><div id="dreamList"></div></div>
+      <div class="card" id="tab-wisdom" style="display:none"><h2>📖 Wavelord Wisdom</h2><p>All your transcribed voice notes live here. Saved on this device.</p><div id="wisdomList"></div></div>
+    </div>
+  </div>
+</div>
+<div id="buddyWrap"><div id="buddy" onclick="expandFromMini()">💭</div><br><div id="buddyLabel">DREAM BUDDY • TAP ME</div><div id="miniBtns"><button style="background:#FFD700" onclick="expandFromMini()">🏠 Home</button><button style="background:#222;color:#fff" onclick="quickRecord()">🎙️ Record</button><button style="background:#FF4757;color:#fff" onclick="sayGoodbye(event)">👋 Bye</button></div></div>
+<script>
+var AI_URL='/.netlify/functions/ai';
+var TR_URL='/.netlify/functions/transcribe';
+var mediaRecorder=null, chunks=[], isRecording=false;
+function showTab(name,btn){['record','upload','dreams','wisdom'].forEach(t=>document.getElementById('tab-'+t).style.display=(t===name?'block':'none'));document.querySelectorAll('.toolBtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(name==='dreams')renderDreams();if(name==='wisdom')renderWisdom();}
+function setStatus(t){document.getElementById('status').textContent=t;}
+async function toggleRecord(){var b=document.getElementById('recBtn');if(isRecording){mediaRecorder.stop();isRecording=false;b.textContent='● Start Recording';setStatus('Stopping... transcribing...');return;}try{var stream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(stream);chunks=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};mediaRecorder.onstop=async()=>{var blob=new Blob(chunks,{type:'audio/webm'});await sendToTranscribe(blob,'dream.webm');stream.getTracks().forEach(t=>t.stop());};mediaRecorder.start();isRecording=true;b.textContent='■ Stop & Transcribe';setStatus('🔴 Recording... speak your dream');}catch(e){alert('Mic blocked. Allow microphone.');}}
+async function uploadFile(inp){var f=inp.files[0];if(!f)return;document.getElementById('uploadStatus').textContent='Uploading '+f.name+'... transcribing with Groq...';await sendToTranscribe(f,f.name,true);inp.value='';}
+async function sendToTranscribe(blob,filename,isUpload){try{var base64=await blobToBase64(blob);var res=await fetch(TR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audioBase64:base64,filename:filename})});var data=await res.json();if(!res.ok)throw new Error(data.error||'Transcribe failed');var text=data.text||'';document.getElementById('dreamText').value=text;var tr=document.getElementById('transcript');tr.textContent='✅ Transcribed:\n'+text;tr.classList.add('show');setStatus('✅ Transcribed! Now tap Analyze or Save.');if(isUpload)document.getElementById('uploadStatus').textContent='✅ Done: '+text.slice(0,80)+'...';showTab('record',document.querySelectorAll('.toolBtn')[0]);}catch(e){setStatus('❌ '+e.message);alert('Transcribe failed: '+e.message+' — Check GROQ_API_KEY in Netlify.');}}
+function blobToBase64(blob){return new Promise((res,rej)=>{var r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(blob);});}
+async function analyzeDream(){var t=document.getElementById('dreamText').value.trim();if(!t)return alert('Record or type a dream first');setStatus('🤔 Groq analyzing dream...');try{var res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'You are Wavelord Dreaming AI. Interpret this dream in 3 short parts: 1) What it means 2) What to do 3) One affirmation. Keep it fun, Trinidad teen vibe, no stars. Dream: '+t})});var d=await res.json();var ans=d.answer||d.reply||d.text||'No reply';var tr=document.getElementById('transcript');tr.textContent='✨ Dream Meaning:\n'+ans;tr.classList.add('show');setStatus('✅ Analyzed');}catch(e){setStatus('Offline');}}
+function getDreams(){try{return JSON.parse(localStorage.getItem('wavelord_dreams')||'[]')}catch(e){return[]}}
+function saveDream(){var t=document.getElementById('dreamText').value.trim();if(!t)return alert('Nothing to save');var arr=getDreams();arr.unshift({text:t,date:new Date().toLocaleString()});localStorage.setItem('wavelord_dreams',JSON.stringify(arr));setStatus('💾 Saved!');renderDreams();alert('Dream saved!');}
+function renderDreams(){var arr=getDreams();document.getElementById('dreamList').innerHTML=arr.length?arr.map(d=>'<div class="dreamItem"><small>'+d.date+'</small><br>'+d.text.replace(/</g,'&lt;')+'</div>').join(''):'<p style="color:#888;font-size:12px">No dreams yet. Record one.</p>';}
+function renderWisdom(){renderDreams();document.getElementById('wisdomList').innerHTML=document.getElementById('dreamList').innerHTML;}
+function clearText(){document.getElementById('dreamText').value='';document.getElementById('transcript').classList.remove('show');}
+function tryMinimize(e){if(e)e.stopPropagation();if(window.AndroidMini&&window.AndroidMini.minimize){try{window.AndroidMini.minimize();return;}catch(err){}}document.body.classList.add('mini-mode');}
+function expandFromMini(){if(window.AndroidMini&&window.AndroidMini.expand){try{window.AndroidMini.expand();}catch(err){}}document.body.classList.remove('mini-mode');}
+function quickRecord(){expandFromMini();setTimeout(()=>toggleRecord(),300);}
+function sayGoodbye(e){if(e)e.stopPropagation();if(window.AndroidMini&&window.AndroidMini.exit){try{window.AndroidMini.exit();return;}catch(err){}}document.body.innerHTML='<div style="background:#0A0A0A;color:#fff;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center"><div><div style="font-size:48px">👋</div><h2>Bye!</h2></div></div>';}
+if(window.location.search.indexOf('mode=mini')!==-1){document.body.classList.add('mini-mode');}
+renderDreams();
+</script>
+</body>
+</html>
