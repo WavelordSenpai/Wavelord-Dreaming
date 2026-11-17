@@ -1,3 +1,4 @@
+// netlify/functions/transcribe.js
 exports.handler = async (event) => {
   try {
     if (event.httpMethod !== 'POST') {
@@ -11,7 +12,6 @@ exports.handler = async (event) => {
       return { statusCode: 400, body: JSON.stringify({ error: 'No audio' }) };
     }
 
-    // Strip "data:audio/webm;base64," prefix if present
     if (typeof audio === 'string' && audio.includes(',')) {
       audio = audio.split(',')[1];
     }
@@ -20,23 +20,22 @@ exports.handler = async (event) => {
       return { statusCode: 400, body: JSON.stringify({ error: 'No audio - too short' }) };
     }
 
-    // --- Send to Whisper ---
-    // You need OPENAI_API_KEY in Netlify > Site settings > Environment variables
+    // --- Send to Groq Whisper ---
     const FormData = require('form-data');
     const form = new FormData();
     form.append('file', Buffer.from(audio, 'base64'), { filename: 'audio.webm', contentType: 'audio/webm' });
-    form.append('model', 'whisper-1');
+    form.append('model', 'whisper-large-v3');
 
-    const res = await fetch('https://api.openai.com/v1/audio/transcriptions', {
+    const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, ...form.getHeaders() },
+      headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, ...form.getHeaders() },
       body: form
     });
 
     const data = await res.json();
 
     if (!res.ok) {
-      return { statusCode: 500, body: JSON.stringify({ error: data.error?.message || 'Whisper failed' }) };
+      return { statusCode: 500, body: JSON.stringify({ error: data.error?.message || 'Groq Whisper failed' }) };
     }
 
     return { statusCode: 200, body: JSON.stringify({ text: data.text }) };
