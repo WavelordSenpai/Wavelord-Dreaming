@@ -1,0 +1,83 @@
+[
+{
+  "term": "Abacus",
+  "meaning": "A dream of reckoning. You are counting what you have, what you owe, what you gave, and whether life is balancing fairly. It appears when money, work, or a relationship is being measured bead by bead.",
+  "positive": "Clarity and discipline. You are ready to face the numbers honestly instead of avoiding them.",
+  "negative": "Anxiety and score-keeping. Reducing yourself or others to profit and loss, and feeling cheated when the total is not in your favor.",
+  "jungian": "The ego trying to impose rational order on the unconscious. Counting becomes a defense against uncertainty and feeling.",
+  "dream_architecture": "Notice who moves the beads. If it is you, you want control. If someone else counts for you, you feel judged by an outside authority.",
+  "keywords": ["calculation", "money", "fairness", "order", "anxiety"]
+},
+{
+  "term": "Abandonment",
+  "meaning": "Fear of being left, excluded, or losing the person or place that made you feel secure. It can also mean you are the one walking away from an old life, habit, or version of yourself.",
+  "positive": "Independence. A forced separation that pushes you to stand on your own and find inner support.",
+  "negative": "Insecurity, clinging, and expecting rejection even when nobody is leaving. Old wounds around being unwanted resurface.",
+  "jungian": "Separation from a parent complex. The psyche is withdrawing dependence from an outer figure so it can find the Self within.",
+  "dream_architecture": "Who leaves and who stays matters. Being left in an empty house is different from leaving a house yourself. The empty space shows what support feels missing.",
+  "keywords": ["loss", "separation", "rejection", "independence", "security"]
+},
+{
+  "term": "Abbess",
+  "meaning": "A woman in spiritual authority. Guidance, discipline, and moral order held in a feminine form. She may represent a mother figure, teacher, or your own inner standards.",
+  "positive": "Wise guidance, protection, and a calm authority that helps you keep your values.",
+  "negative": "Rigid control, judgment, or feeling policed for your desires and mistakes.",
+  "jungian": "The anima as guide and container, not seductress but priestess. She guards the threshold to deeper inner life.",
+  "dream_architecture": "Is she inside a convent, church, or your home? A sacred building means this authority belongs to your spiritual life. In your home, it has entered your daily life.",
+  "keywords": ["authority", "guidance", "discipline", "mother", "spiritual"]
+},
+{
+  "term": "Abbey",
+  "meaning": "A sanctuary and place of retreat. A part of your life set apart for prayer, healing, study, or preserving what is sacred to you while the outside world is chaotic.",
+  "positive": "Peace, refuge, and time to restore yourself without distraction.",
+  "negative": "Hiding from life, isolation, or using spirituality to avoid real problems and people.",
+  "jungian": "A temenos, a sacred enclosure where transformation can happen safely. The psyche building a protected space for individuation.",
+  "dream_architecture": "Ruined abbey means a neglected spiritual life. A living, warm abbey means that inner sanctuary is still active. Locked doors show what you are not letting in.",
+  "keywords": ["sanctuary", "retreat", "peace", "sacred space", "isolation"]
+},
+{
+  "term": "Abbot",
+  "meaning": "A man in spiritual authority. Mentorship, rules, and leadership over a community. He can represent a father figure, boss, priest, or your own inner lawgiver.",
+  "positive": "Steady leadership, wisdom, and structure that helps a group or your own mind stay in order.",
+  "negative": "Dogma, pride, and misuse of power. Obeying rules that no longer serve life.",
+  "jungian": "The Wise Old Man archetype. He carries meaning and order, but can become tyrannical if the ego identifies with him.",
+  "dream_architecture": "Does he welcome you in or keep you outside the gate? That shows whether you feel accepted by authority or judged by it.",
+  "keywords": ["mentor", "authority", "father", "order", "wisdom"]
+},
+{
+  "term": "Abdomen",
+  "meaning": "The gut, belly, and center of instinct. This is where you digest food and also experience. Dreams focus here when emotion is being swallowed, held, or cannot be processed.",
+  "positive": "Strong intuition and a healthy gut feeling guiding you before your mind catches up.",
+  "negative": "Vulnerability, anxiety held in the body, shame about appearance, or a situation you literally cannot stomach.",
+  "jungian": "The body as a truth-teller. What the ego refuses to feel, the abdomen registers as tension, hunger, or pain.",
+  "dream_architecture": "An exposed abdomen means feeling unprotected. A swollen or wounded one points to something unprocessed growing inside. Notice if you are trying to cover it.",
+  "keywords": ["instinct", "gut feeling", "vulnerability", "digestion", "emotion"]
+},
+{
+  "term": "Abduction",
+  "meaning": "Something or someone valuable is taken by force, or you are pulled into a situation you did not choose. It reflects loss of control, coercion, or a sudden change that feels like a kidnapping from your normal life.",
+  "positive": "A dramatic break from a stagnant life. Being taken out of your comfort zone forces a new identity to form.",
+  "negative": "Powerlessness, fear of violation, and feeling that another person, job, or desire has stolen your freedom.",
+  "jungian": "The ego seized by a complex. An archetypal force, addiction, or obsession carries you away before you can consent.",
+  "dream_architecture": "Who is the abductor and where are you taken? A stranger, lover, alien, or authority figure each tells a different story about what has power over you.",
+  "keywords": ["taken", "control", "coercion", "disruption", "powerlessness"]
+},
+{
+  "term": "Abhorrence",
+  "meaning": "Intense disgust or hatred toward a person, act, or thing. The strength of the reaction is the clue. You are not just disliking it, you are recoiling from it.",
+  "positive": "A clear moral boundary. Your psyche is rejecting what is truly harmful or degrading for you.",
+  "negative": "Projection. What you hate most out there may be a disowned part of yourself you refuse to recognize.",
+  "jungian": "Shadow material. The ego expels an unacceptable trait and then meets it everywhere in other people.",
+  "dream_architecture": "Can you look at the thing or must you turn away? Turning away shows avoidance. Facing it, even in disgust, is the start of integration.",
+  "keywords": ["disgust", "hatred", "rejection", "shadow", "boundary"]
+},
+{
+  "term": "Ability",
+  "meaning": "Your sense of competence. Dreaming you can do something well, or suddenly cannot, reflects confidence, pressure to perform, and fear of being exposed as not enough.",
+  "positive": "Mastery and self-trust. A hidden talent or strength is ready to be used in waking life.",
+  "negative": "Performance anxiety, comparison, and impostor feelings. You may be measuring your worth only by what you can produce.",
+  "jungian": "Ego strength in development. The dream tests whether the ego can carry a new level of responsibility.",
+  "dream_architecture": "Is there an audience watching your ability? An audience means shame and approval are involved. Doing it alone means it is about private confidence.",
+  "keywords": ["competence", "confidence", "mastery", "performance", "talent"]
+}
+]

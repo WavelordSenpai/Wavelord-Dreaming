@@ -2,7 +2,8 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -23,37 +24,96 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
-
-      - name: Create Android project from website (Capacitor)
+      - name: Set up preinstalled Android SDK
         run: |
-          # Put web files in www/ for Capacitor
-          mkdir -p www
-          cp index.html www/ 2>/dev/null || true
-          cp -r *.png *.js *.json www/ 2>/dev/null || true
-          cp -r netlify www/ 2>/dev/null || true
-          ls -la www/
+          SDKMGR=$(find $ANDROID_HOME $ANDROID_SDK_ROOT /usr/lib/android-sdk /opt/android* -name sdkmanager 2>/dev/null | head -n 1)
+          SDK_DIR=$(dirname $(dirname $(dirname "$SDKMGR")))
+          echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> $GITHUB_ENV
+          echo "SDK is at: $SDK_DIR"
+          yes | "$SDKMGR" --licenses >/dev/null || true
+          "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
 
-          # Init Capacitor if not already there
-          if [ ! -f package.json ]; then
-            npm init -y
-          fi
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+      - name: Guard Stack B and install npm dependencies
+        run: |
+          rm -f capacitor.config.ts
+          test -f capacitor.config.js
+          npm ci || npm install
 
-          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
-            npx cap init "Wavelord Dreaming" com.wavelord.dreaming --web-dir=www
-          fi
+      - name: Build www directory before cap sync
+        run: |
+          rm -rf www
+          mkdir -p www www/assets www/data/dreams
+          cp index.html app.js style.css manifest.json sw.js www/
+          cp icon.png www/ 2>/dev/null || true
+          cp assets/icon-*.png www/ 2>/dev/null || true
+          cp -r assets/. www/assets/ 2>/dev/null || true
+          cp data/dreams/*.json www/data/dreams/ 2>/dev/null || true
+          ls -lh www/
+          ls -lh www/assets/
 
-          # Add Android if not already there - this CREATES gradlew
+      - name: Add and sync Capacitor Android
+        run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
           npx cap sync android
 
-      - name: Build APK
+      - name: Install Python Pillow
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install Pillow
+          python3 -c "from PIL import Image"
+
+      - name: Generate mipmap launcher icons
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          src = 'assets/icon-512.png' if os.path.exists('assets/icon-512.png') else 'icon.png'
+          res_dir = 'android/app/src/main/res'
+          sizes = {
+            'mipmap-mdpi': 48,
+            'mipmap-hdpi': 72,
+            'mipmap-xhdpi': 96,
+            'mipmap-xxhdpi': 144,
+            'mipmap-xxxhdpi': 192,
+          }
+          try:
+            from PIL import Image
+            im = Image.open(src).convert('RGBA')
+            for folder, sz in sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              resized = im.resize((sz, sz), Image.LANCZOS)
+              resized.save(os.path.join(out_dir, 'ic_launcher.png'), format='PNG')
+              resized.save(os.path.join(out_dir, 'ic_launcher_round.png'), format='PNG')
+          except Exception as e:
+            print("Pillow fallback:", e)
+            for folder in sizes:
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              shutil.copy(src, os.path.join(out_dir, 'ic_launcher.png'))
+              shutil.copy(src, os.path.join(out_dir, 'ic_launcher_round.png'))
+          PY
+          rm -f android/app/src/main/res/drawable/ic_launcher*
+          ls -lh android/app/src/main/res/mipmap-xxxhdpi/
+
+      - name: Kill adaptive icon overrides
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rm -f android/app/src/main/res/drawable/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/values/ic_launcher_background.xml
+          find android/app/src/main/res -name "ic_launcher*"
+
+      - name: Apply overlay AndroidManifest and Java classes
+        run: |
+          cp overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/java/com/wavelord/wavedream
+          cp overlay/MainActivity.java android/app/src/main/java/com/wavelord/wavedream/MainActivity.java
+          cp overlay/FloatingBuddy.java android/app/src/main/java/com/wavelord/wavedream/FloatingBuddy.java
+
+      - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew

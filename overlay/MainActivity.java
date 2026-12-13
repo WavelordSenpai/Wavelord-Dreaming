@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
             else { try{ tts.stop(); }catch(Exception ignored){} tts.setLanguage(Locale.US); tts.speak(s, TextToSpeech.QUEUE_FLUSH, null, "buddy"); }
         }catch(Exception ignored){}
     }
-    @Override protected void onCreate(Bundle savedInstanceState){
+    @Override public void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         web=new WebView(this);
         web.setBackgroundColor(Color.BLACK);
@@ -49,24 +49,38 @@ public class MainActivity extends Activity {
             @JavascriptInterface public void speak(String t){ doSpeak(t); }
             @JavascriptInterface public void testVoice(){ doSpeak("Hello! This is Wavelord Dreaming. Can you hear me now?"); }
             @JavascriptInterface public void exit(){
-                try{ doSpeak("Bye! See you soon!"); }catch(Exception ignored){}
-                runOnUiThread(() -> { try{ stopService(new Intent(MainActivity.this, FloatingBuddy.class)); }catch(Exception ignored){} finish(); });
+                minimize();
             }
             @JavascriptInterface public void setWindowSize(int w,int h){}
             @JavascriptInterface public void moveWindow(int dx,int dy){}
         }, "AndroidMini");
+        web.setWebChromeClient(new android.webkit.WebChromeClient() {
+            @Override public void onPermissionRequest(final android.webkit.PermissionRequest request) {
+                runOnUiThread(() -> {
+                    try {
+                        request.grant(request.getResources());
+                    } catch (Exception ignored) {
+                        try { request.deny(); } catch (Exception e2) {}
+                    }
+                });
+            }
+        });
         web.setWebViewClient(new WebViewClient());
         setContentView(web);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 101);
+            }
+        }
         web.loadUrl("file:///android_asset/public/index.html");
     }
-    @Override protected void onNewIntent(Intent intent){ super.onNewIntent(intent); setIntent(intent); }
-    @Override protected void onDestroy(){
+    @Override public void onNewIntent(Intent intent){ super.onNewIntent(intent); setIntent(intent); }
+    @Override public void onDestroy(){
         super.onDestroy();
         try{ if(tts!=null){ tts.stop(); tts.shutdown(); } }catch(Exception ignored){}
         try{ if(web!=null) web.destroy(); }catch(Exception ignored){}
     }
     @Override public void onBackPressed(){
-        try{ web.evaluateJavascript("if(document.body.classList.contains('mini-mode')){document.body.classList.remove('mini-mode');var w=document.getElementById('buddyWrap');w.style.left='50%';w.style.top='58%';w.style.transform='translate(-50%,-50%)';}", null); }catch(Exception ignored){}
         if(web!=null && web.canGoBack()){ web.goBack(); return; }
         super.onBackPressed();
     }

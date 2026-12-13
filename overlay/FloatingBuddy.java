@@ -77,12 +77,12 @@ public class FloatingBuddy extends Service {
         web.loadUrl("file:///android_asset/public/index.html?mode=mini&overlay=1");
         int type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE;
         params = new WindowManager.LayoutParams(
-            dp(200), dp(260), type,
-            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            dp(120), dp(120), type,
+            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | Gravity.LEFT;
-        params.x = screenW - dp(220);
-        params.y = dp(400);
+        params.x = screenW - dp(136);
+        params.y = dp(380);
         web.setOnTouchListener(new View.OnTouchListener(){
             @Override public boolean onTouch(View v, MotionEvent e){
                 if (miniChatOpen) {
@@ -100,15 +100,14 @@ public class FloatingBuddy extends Service {
                     case MotionEvent.ACTION_MOVE:
                         float dx = e.getRawX() - downX;
                         float dy = e.getRawY() - downY;
-                        if(!dragging && (Math.abs(dx) > 35 || Math.abs(dy) > 35)){
+                        if(!dragging && (Math.abs(dx) > 18 || Math.abs(dy) > 18)){
                             if (chatOpen) {
                                 float touchYInWindow = e.getY();
-                                if (touchYInWindow > dp(110)) return false;
+                                if (touchYInWindow > dp(90)) return false;
                             }
                             dragging = true;
                         }
                         if(dragging){
-                            if (Math.abs(dx) > 300 || Math.abs(dy) > 300) return false;
                             params.x = startX + (int)dx;
                             params.y = startY + (int)dy;
                             if(params.x < 0) params.x = 0;
@@ -145,7 +144,7 @@ public class FloatingBuddy extends Service {
     }
     private void updateFocus(){
         try{
-            if(chatOpen) params.flags &= ~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+            if(chatOpen || miniChatOpen) params.flags &= ~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
             else params.flags |= WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
             wm.updateViewLayout(web, params);
         }catch(Exception ignored){}
@@ -157,7 +156,7 @@ public class FloatingBuddy extends Service {
         @JavascriptInterface public void speak(final String text){
             try{ if(tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "wb1"); }catch(Exception ignored){}
         }
-        @JavascriptInterface public void testVoice(){ speak("Hello! This is Wavelord Dreaming. Can you hear me now?"); }
+        @JavascriptInterface public void testVoice(){ speak("Hello! This is Wavelord Dreaming."); }
         @JavascriptInterface public void setChatOpen(final boolean open){
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
                 try{ chatOpen = open; updateFocus(); }catch(Exception ignored){}
@@ -165,20 +164,20 @@ public class FloatingBuddy extends Service {
         }
         @JavascriptInterface public void setMiniChatOpen(final boolean open){
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                try{ miniChatOpen = open; }catch(Exception ignored){}
+                try{ miniChatOpen = open; updateFocus(); }catch(Exception ignored){}
             });
         }
         @JavascriptInterface public void setWindowSize(final int w, final int h){
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
                 try{
-                    chatOpen = (w > 250);
+                    chatOpen = (w > 180);
                     int oldCenterX = params.x + params.width / 2;
                     int oldTopY = params.y;
                     int nw = w;
                     int nh = h;
                     if(!chatOpen){
-                        if(nw < 200) nw = 200;
-                        if(nh < 260) nh = 260;
+                        if(nw < 120) nw = 120;
+                        if(nh < 120) nh = 120;
                     }
                     params.width = dp(nw); params.height = dp(nh);
                     params.x = oldCenterX - params.width / 2;

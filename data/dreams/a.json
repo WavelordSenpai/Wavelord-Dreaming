@@ -1,0 +1,842 @@
+[
+  {
+    "term": "Abacus",
+    "meaning": "A dream of reckoning. You are counting what you have, what you owe, what you gave, and whether life is balancing fairly. It appears when money, work, or a relationship is being measured bead by bead.",
+    "positive": "Clarity and discipline. You are ready to face the numbers honestly instead of avoiding them.",
+    "negative": "Anxiety and score-keeping. Reducing yourself or others to profit and loss, and feeling cheated when the total is not in your favor.",
+    "jungian": "The ego trying to impose rational order on the unconscious. Counting becomes a defense against uncertainty and feeling.",
+    "dream_architecture": "Notice who moves the beads. If it is you, you want control. If someone else counts for you, you feel judged by an outside authority.",
+    "keywords": [
+      "calculation",
+      "money",
+      "fairness",
+      "order",
+      "anxiety"
+    ]
+  },
+  {
+    "term": "Abandonment",
+    "meaning": "Fear of being left, excluded, or losing the person or place that made you feel secure. It can also mean you are the one walking away from an old life, habit, or version of yourself.",
+    "positive": "Independence. A forced separation that pushes you to stand on your own and find inner support.",
+    "negative": "Insecurity, clinging, and expecting rejection even when nobody is leaving. Old wounds around being unwanted resurface.",
+    "jungian": "Separation from a parent complex. The psyche is withdrawing dependence from an outer figure so it can find the Self within.",
+    "dream_architecture": "Who leaves and who stays matters. Being left in an empty house is different from leaving a house yourself. The empty space shows what support feels missing.",
+    "keywords": [
+      "loss",
+      "separation",
+      "rejection",
+      "independence",
+      "security"
+    ]
+  },
+  {
+    "term": "Abbess",
+    "meaning": "A woman in spiritual authority. Guidance, discipline, and moral order held in a feminine form. She may represent a mother figure, teacher, or your own inner standards.",
+    "positive": "Wise guidance, protection, and a calm authority that helps you keep your values.",
+    "negative": "Rigid control, judgment, or feeling policed for your desires and mistakes.",
+    "jungian": "The anima as guide and container, not seductress but priestess. She guards the threshold to deeper inner life.",
+    "dream_architecture": "Is she inside a convent, church, or your home? A sacred building means this authority belongs to your spiritual life. In your home, it has entered your daily life.",
+    "keywords": [
+      "authority",
+      "guidance",
+      "discipline",
+      "mother",
+      "spiritual"
+    ]
+  },
+  {
+    "term": "Abbey",
+    "meaning": "A sanctuary and place of retreat. A part of your life set apart for prayer, healing, study, or preserving what is sacred to you while the outside world is chaotic.",
+    "positive": "Peace, refuge, and time to restore yourself without distraction.",
+    "negative": "Hiding from life, isolation, or using spirituality to avoid real problems and people.",
+    "jungian": "A temenos, a sacred enclosure where transformation can happen safely. The psyche building a protected space for individuation.",
+    "dream_architecture": "Ruined abbey means a neglected spiritual life. A living, warm abbey means that inner sanctuary is still active. Locked doors show what you are not letting in.",
+    "keywords": [
+      "sanctuary",
+      "retreat",
+      "peace",
+      "sacred space",
+      "isolation"
+    ]
+  },
+  {
+    "term": "Abbot",
+    "meaning": "A man in spiritual authority. Mentorship, rules, and leadership over a community. He can represent a father figure, boss, priest, or your own inner lawgiver.",
+    "positive": "Steady leadership, wisdom, and structure that helps a group or your own mind stay in order.",
+    "negative": "Dogma, pride, and misuse of power. Obeying rules that no longer serve life.",
+    "jungian": "The Wise Old Man archetype. He carries meaning and order, but can become tyrannical if the ego identifies with him.",
+    "dream_architecture": "Does he welcome you in or keep you outside the gate? That shows whether you feel accepted by authority or judged by it.",
+    "keywords": [
+      "mentor",
+      "authority",
+      "father",
+      "order",
+      "wisdom"
+    ]
+  },
+  {
+    "term": "Abdomen",
+    "meaning": "The gut, belly, and center of instinct. This is where you digest food and also experience. Dreams focus here when emotion is being swallowed, held, or cannot be processed.",
+    "positive": "Strong intuition and a healthy gut feeling guiding you before your mind catches up.",
+    "negative": "Vulnerability, anxiety held in the body, shame about appearance, or a situation you literally cannot stomach.",
+    "jungian": "The body as a truth-teller. What the ego refuses to feel, the abdomen registers as tension, hunger, or pain.",
+    "dream_architecture": "An exposed abdomen means feeling unprotected. A swollen or wounded one points to something unprocessed growing inside. Notice if you are trying to cover it.",
+    "keywords": [
+      "instinct",
+      "gut feeling",
+      "vulnerability",
+      "digestion",
+      "emotion"
+    ]
+  },
+  {
+    "term": "Abduction",
+    "meaning": "Something or someone valuable is taken by force, or you are pulled into a situation you did not choose. It reflects loss of control, coercion, or a sudden change that feels like a kidnapping from your normal life.",
+    "positive": "A dramatic break from a stagnant life. Being taken out of your comfort zone forces a new identity to form.",
+    "negative": "Powerlessness, fear of violation, and feeling that another person, job, or desire has stolen your freedom.",
+    "jungian": "The ego seized by a complex. An archetypal force, addiction, or obsession carries you away before you can consent.",
+    "dream_architecture": "Who is the abductor and where are you taken? A stranger, lover, alien, or authority figure each tells a different story about what has power over you.",
+    "keywords": [
+      "taken",
+      "control",
+      "coercion",
+      "disruption",
+      "powerlessness"
+    ]
+  },
+  {
+    "term": "Abhorrence",
+    "meaning": "Intense disgust or hatred toward a person, act, or thing. The strength of the reaction is the clue. You are not just disliking it, you are recoiling from it.",
+    "positive": "A clear moral boundary. Your psyche is rejecting what is truly harmful or degrading for you.",
+    "negative": "Projection. What you hate most out there may be a disowned part of yourself you refuse to recognize.",
+    "jungian": "Shadow material. The ego expels an unacceptable trait and then meets it everywhere in other people.",
+    "dream_architecture": "Can you look at the thing or must you turn away? Turning away shows avoidance. Facing it, even in disgust, is the start of integration.",
+    "keywords": [
+      "disgust",
+      "hatred",
+      "rejection",
+      "shadow",
+      "boundary"
+    ]
+  },
+  {
+    "term": "Ability",
+    "meaning": "Your sense of competence. Dreaming you can do something well, or suddenly cannot, reflects confidence, pressure to perform, and fear of being exposed as not enough.",
+    "positive": "Mastery and self-trust. A hidden talent or strength is ready to be used in waking life.",
+    "negative": "Performance anxiety, comparison, and impostor feelings. You may be measuring your worth only by what you can produce.",
+    "jungian": "Ego strength in development. The dream tests whether the ego can carry a new level of responsibility.",
+    "dream_architecture": "Is there an audience watching your ability? An audience means shame and approval are involved. Doing it alone means it is about private confidence.",
+    "keywords": [
+      "competence",
+      "confidence",
+      "mastery",
+      "performance",
+      "talent"
+    ]
+  },
+  {
+    "term": "Abjectness",
+    "meaning": "Feeling cast down, low, ashamed, or unworthy. The dream puts you in a degraded position to show where your self-respect has collapsed or where you fear others see you that way.",
+    "positive": "Humility. A humbled ego can finally learn, ask for help, and rebuild on honest ground.",
+    "negative": "Internalized shame and contempt. You may be treating yourself as worthless because of failure, poverty, rejection, or a past mistake.",
+    "jungian": "The ego brought low before the Self. Inflation is punctured so a more real identity can form.",
+    "dream_architecture": "Are you on the ground, in rags, begging, or being looked down on from above? Height in the dream shows the power gap you feel in waking life.",
+    "keywords": [
+      "shame",
+      "humility",
+      "worthlessness",
+      "low status",
+      "rejection"
+    ]
+  },
+  {
+    "term": "Abode",
+    "meaning": "Where you live in the dream is where you live psychologically. Your abode shows your current identity, security, and state of mind, not just your physical house.",
+    "positive": "Belonging and stability. You have a place in the world and within yourself.",
+    "negative": "Feeling displaced, homeless inside, or trapped in a living situation that does not reflect who you are becoming.",
+    "jungian": "The house as a map of the psyche. Rooms are complexes, the basement is the unconscious, the attic is memory and spirit.",
+    "dream_architecture": "Is the abode yours, borrowed, ruined, luxurious, or unknown? Ownership shows how much of your own life you feel you actually possess.",
+    "keywords": [
+      "home",
+      "identity",
+      "belonging",
+      "security",
+      "psyche"
+    ]
+  },
+  {
+    "term": "Abortion",
+    "meaning": "Something ends before it fully develops. A plan, project, relationship, idea, or new identity is interrupted, rejected, or cannot be carried to term. The focus is on unrealized potential and the grief or relief around it.",
+    "positive": "A necessary ending. Stopping something that would have drained you or grown in the wrong direction.",
+    "negative": "Loss, guilt, and mourning for what could have been. Fear that you sabotaged your own future.",
+    "jungian": "A creative process halted by conflict between ego and unconscious. New life was forming but the psyche was not ready to sustain it.",
+    "dream_architecture": "Who makes the decision in the dream, you or someone else? That shows whether this ending feels chosen or forced upon you.",
+    "keywords": [
+      "ending",
+      "interruption",
+      "potential",
+      "loss",
+      "decision"
+    ]
+  },
+  {
+    "term": "Above",
+    "meaning": "Being above, looking from above, or something positioned over you. It is about perspective, aspiration, status, and rising beyond the immediate mess.",
+    "positive": "Clarity and vision. You can see the whole pattern instead of being trapped inside it.",
+    "negative": "Superiority, detachment, or feeling looked down on. Rising above can become avoiding the body and real emotion.",
+    "jungian": "Movement toward consciousness. The ego seeks a higher vantage point, but must not cut itself off from the depths below.",
+    "dream_architecture": "How high are you and can you get down safely? Floating too high with no way back signals inflation or dissociation.",
+    "keywords": [
+      "perspective",
+      "aspiration",
+      "height",
+      "status",
+      "clarity"
+    ]
+  },
+  {
+    "term": "Abroad",
+    "meaning": "Foreign land, foreign people, and unfamiliar rules. You are outside your normal territory, which can feel like freedom or like you do not belong anywhere.",
+    "positive": "Expansion, learning, and discovering parts of yourself that your home environment never allowed.",
+    "negative": "Alienation, escapism, and running to a new place while carrying the same inner problem with you.",
+    "jungian": "Encounter with the Other. The foreign country is a foreign complex in your own psyche asking to be understood, not feared.",
+    "dream_architecture": "Do you speak the language or are you lost and mute? Language shows whether you can communicate with this unfamiliar part of yourself.",
+    "keywords": [
+      "foreign travel",
+      "expansion",
+      "alienation",
+      "freedom",
+      "unknown"
+    ]
+  },
+  {
+    "term": "Abscess",
+    "meaning": "A swollen, infected pocket under the skin. Something painful has been sealed in instead of cleaned out: resentment, grief, a secret, or an untreated emotional wound building pressure.",
+    "positive": "The body of the dream is forcing a release. Once it drains, healing can actually begin.",
+    "negative": "Avoidance until it bursts. Ignoring a problem in a relationship or in yourself until it becomes toxic.",
+    "jungian": "Unintegrated material demanding attention. What is repressed does not disappear, it festers in a contained complex.",
+    "dream_architecture": "Where is the abscess on the body? Face is shame and image, hand is work and action, leg is direction in life. Location tells you where the infection lives.",
+    "keywords": [
+      "infection",
+      "pressure",
+      "resentment",
+      "wound",
+      "release"
+    ]
+  },
+  {
+    "term": "Absence",
+    "meaning": "Someone or something important is missing. The dream is built around an empty chair, an empty room, or a person who should be there and is not. It highlights longing and the shape loss leaves behind.",
+    "positive": "Space. An absence can clear room for a new person, role, or identity to enter.",
+    "negative": "Grief, abandonment fear, and filling the void with fantasy instead of facing the reality of the loss.",
+    "jungian": "An absent figure is still psychically present. The complex continues to act even when the real person is gone.",
+    "dream_architecture": "What exactly is empty? A bed, a house, a photo with a face missing? The object shows which area of life feels hollow.",
+    "keywords": [
+      "missing",
+      "void",
+      "longing",
+      "loss",
+      "emptiness"
+    ]
+  },
+  {
+    "term": "Absentmindedness",
+    "meaning": "Forgetting, losing track, zoning out, or missing what is right in front of you. Your attention is being pulled somewhere else, usually inward or toward a worry you are not naming.",
+    "positive": "A needed mental break. The mind refuses more input because it is processing something deeper.",
+    "negative": "Overload, avoidance, and neglect. Practical life suffers because you are not truly present for it.",
+    "jungian": "The ego temporarily eclipsed by unconscious contents. Energy has withdrawn from the outer world to deal with an inner conflict.",
+    "dream_architecture": "What did you forget: keys, a child, an appointment, your own name? The forgotten object is usually the exact responsibility your psyche is resisting.",
+    "keywords": [
+      "distraction",
+      "forgetting",
+      "overload",
+      "attention",
+      "avoidance"
+    ]
+  },
+  {
+    "term": "Absinthe",
+    "meaning": "The green intoxicating drink linked to artists, temptation, and altered perception. It promises inspiration and escape, but at a cost to clarity and control.",
+    "positive": "Creative loosening. A desire to see the world differently and break rigid, sober patterns of thinking.",
+    "negative": "Seduction by illusion, addiction, and chasing a high or a person who makes you lose yourself.",
+    "jungian": "Dissolution of ego boundaries. The spirit in the bottle is a false spirit, ecstasy without integration.",
+    "dream_architecture": "Who offers you the glass and do you drink willingly? The offerer is often the part of you or the person in life who tempts you toward escape.",
+    "keywords": [
+      "intoxication",
+      "temptation",
+      "creativity",
+      "illusion",
+      "addiction"
+    ]
+  },
+  {
+    "term": "Abundance",
+    "meaning": "Fullness, plenty, and provision. Tables overflowing, money, food, land, or love in excess. The dream asks whether you believe life can actually supply what you need, or whether you live in scarcity even when you have enough.",
+    "positive": "Gratitude, generosity, and trust. A fertile period where effort, creativity, or relationships are bearing fruit.",
+    "negative": "Greed, waste, and fear of loss. Having plenty but still hoarding, or feeling overwhelmed by too much choice and responsibility.",
+    "jungian": "The Great Mother as nourishing source. Abundance is libido flowing freely instead of being blocked by fear.",
+    "dream_architecture": "Is the abundance yours to share or locked away? A feast with others is communal wealth. A vault you guard alone is wealth turned into anxiety.",
+    "keywords": [
+      "plenty",
+      "provision",
+      "wealth",
+      "gratitude",
+      "fertility"
+    ]
+  },
+  {
+    "term": "Abuse",
+    "meaning": "Misuse of power and violation of boundaries. Being abused, witnessing it, or abusing someone else in a dream points to a pattern of harm, control, or disrespect that is active in your life or your history.",
+    "positive": "Recognition. The dream names the dynamic clearly so you can stop normalizing it and set a boundary.",
+    "negative": "Repeating victim and abuser roles, internalized cruelty toward yourself, and staying where your dignity is being eroded.",
+    "jungian": "A tyrannical complex dominating the ego. An inner persecutor, often formed from a real authority figure, now runs your self-talk.",
+    "dream_architecture": "Who has the power and can you leave the room? Locked doors and no exit show entrapment. Finding a door, voice, or ally shows agency returning.",
+    "keywords": [
+      "power",
+      "boundaries",
+      "harm",
+      "control",
+      "trauma"
+    ]
+  },
+  {
+    "term": "Abyss",
+    "meaning": "A bottomless depth, cliff edge, or dark void you are staring into. It is the unknown in its most terrifying form: death, meaninglessness, madness, or a truth you cannot unsee once you look.",
+    "positive": "Courage to descend. Every real transformation requires facing a depth the ego cannot control.",
+    "negative": "Existential dread, depression, and fear of falling apart with nothing to hold onto.",
+    "jungian": "Confrontation with the collective unconscious as vast and formless. The ego meets something far larger than itself.",
+    "dream_architecture": "Do you fall, jump, get pushed, or just look? Falling is loss of control, jumping is a chosen descent, being pushed is a crisis forced on you.",
+    "keywords": [
+      "depth",
+      "void",
+      "unknown",
+      "descent",
+      "fear"
+    ]
+  },
+  {
+    "term": "Academy",
+    "meaning": "School, training, and being evaluated by a system. You are learning rules, being tested, or trying to earn a place among people who seem to know more than you.",
+    "positive": "Discipline, mentorship, and initiation into a craft or a higher level of thinking.",
+    "negative": "Conformity, shame about not measuring up, and valuing grades or credentials over real understanding.",
+    "jungian": "Initiation into collective values. The academy is society training the persona, which the Self may later need to outgrow.",
+    "dream_architecture": "Are you a student, teacher, or outsider looking through the window? Your position shows whether you feel inside the system or excluded from it.",
+    "keywords": [
+      "learning",
+      "school",
+      "evaluation",
+      "discipline",
+      "initiation"
+    ]
+  },
+  {
+    "term": "Acceleration",
+    "meaning": "Speed increasing beyond your comfort. A car, train, body, or life itself moving faster and faster, with less time to think or steer.",
+    "positive": "Momentum and breakthrough. Energy that was stuck is finally moving toward a goal.",
+    "negative": "Rushing, impulsiveness, and burnout. You are being carried by urgency instead of choosing your direction.",
+    "jungian": "Libido moving faster than the ego can integrate it. Inflation of energy without a container to hold it.",
+    "dream_architecture": "Do the brakes work? Working brakes mean you still have agency. Failed brakes are a classic sign you feel life is out of control.",
+    "keywords": [
+      "speed",
+      "momentum",
+      "urgency",
+      "control",
+      "burnout"
+    ]
+  },
+  {
+    "term": "Accent",
+    "meaning": "How a voice sounds and where it marks you as being from. Noticing an accent, losing yours, or suddenly speaking with a different one is about identity, belonging, and being judged by how you present.",
+    "positive": "Pride in origin and a voice that carries your history honestly.",
+    "negative": "Shame, code-switching to be accepted, or feeling like an outsider every time you open your mouth.",
+    "jungian": "Persona and cultural complex. The accent is the audible mask, revealing which tribe the psyche thinks you belong to.",
+    "dream_architecture": "Who comments on the accent? Mockery means social shame is active. Curiosity means difference is being met with interest, not rejection.",
+    "keywords": [
+      "voice",
+      "identity",
+      "belonging",
+      "difference",
+      "culture"
+    ]
+  },
+  {
+    "term": "Acceptance",
+    "meaning": "Being received, approved, or let in, or finally accepting a truth about yourself or a situation. The dream centers on the relief or pain of belonging.",
+    "positive": "Integration and peace. You stop fighting reality or hiding a part of yourself to earn love.",
+    "negative": "Approval-seeking. Changing who you are, staying silent, or tolerating mistreatment just to be accepted.",
+    "jungian": "Integration rather than repression. The ego accepts a shadow or anima/animus content instead of exiling it.",
+    "dream_architecture": "Who accepts you and on what condition? Unconditional welcome is Self-acceptance. Acceptance with strings attached is persona bargaining.",
+    "keywords": [
+      "belonging",
+      "approval",
+      "integration",
+      "peace",
+      "rejection"
+    ]
+  },
+  {
+    "term": "Accident",
+    "meaning": "A sudden crash, fall, injury, or mishap that interrupts normal life. It exposes inattention, inner conflict, or a course you are on that cannot continue safely.",
+    "positive": "A wake-up call that prevents a larger disaster. The interruption forces a needed change in direction.",
+    "negative": "Self-sabotage disguised as bad luck, recklessness, and ignoring warning signs until something breaks.",
+    "jungian": "A complex breaking through into action. What the ego would not face consciously arranges an event to be faced.",
+    "dream_architecture": "Were you driver, passenger, or witness? Driver means your choices are involved. Passenger means you feel carried by someone else's choices.",
+    "keywords": [
+      "disruption",
+      "warning",
+      "crash",
+      "chance",
+      "sabotage"
+    ]
+  },
+  {
+    "term": "Acclaim",
+    "meaning": "Applause, praise, fame, and public recognition. You are being seen and celebrated, or desperately wanting to be, for something you did or who you are.",
+    "positive": "Validation of real work and talent. Healthy pride in being recognized by your community.",
+    "negative": "Vanity and dependence on praise. Your worth rises and falls with the audience, and silence feels like failure.",
+    "jungian": "Persona rewarded by the collective. The danger is identifying with the applauded image and losing the private Self.",
+    "dream_architecture": "Is the applause genuine, forced, or suddenly stopping? A crowd that turns cold shows fear that approval is fragile and conditional.",
+    "keywords": [
+      "recognition",
+      "fame",
+      "praise",
+      "validation",
+      "audience"
+    ]
+  },
+  {
+    "term": "Accomplice",
+    "meaning": "Someone who helps you do something secret, wrong, or risky, or you helping them. It is about shared guilt, loyalty, and the part of you that agrees to a plan your conscience questions.",
+    "positive": "Loyalty and teamwork under pressure. Someone truly has your back when the stakes are high.",
+    "negative": "Complicity. Being pulled into another person's drama, crime, lie, or addiction and carrying blame that is not fully yours.",
+    "jungian": "A shadow ally within the psyche. The accomplice is the inner figure who says yes when the ego wants to look innocent.",
+    "dream_architecture": "Who leads and who follows? If you are following, you may be surrendering judgment. If you are leading, you are recruiting others into your shadow.",
+    "keywords": [
+      "secrecy",
+      "guilt",
+      "loyalty",
+      "complicity",
+      "crime"
+    ]
+  },
+  {
+    "term": "Accordion",
+    "meaning": "An instrument that breathes in and out, expanding and squeezing to make music. It carries nostalgia, folk memory, street performance, and emotion that swells then contracts.",
+    "positive": "Emotional expression and rhythm. You can open and close, give and receive, without breaking.",
+    "negative": "Feeling squeezed by life, repetitive sorrow, or performing cheerfulness while feeling compressed inside.",
+    "jungian": "Inflation and deflation of the ego. The psyche expands with feeling, then contracts to integrate it, like lungs.",
+    "dream_architecture": "Is the music joyful, mournful, or out of tune? Tuning shows whether your emotional expression matches what you truly feel.",
+    "keywords": [
+      "music",
+      "breath",
+      "nostalgia",
+      "emotion",
+      "expansion"
+    ]
+  },
+  {
+    "term": "Accounts",
+    "meaning": "Ledgers, bills, bank accounts, and settling what is owed. Emotionally, it is about debts between people: who gave, who took, who never repaid, and who keeps the score.",
+    "positive": "Closure and fairness. An old obligation is finally cleared and you can move on clean.",
+    "negative": "Resentment over unpaid dues, financial anxiety, and relationships reduced to transactions.",
+    "jungian": "Moral and psychic bookkeeping. The superego auditing the ego for what it believes is still owed to parents, society, or God.",
+    "dream_architecture": "Are the accounts balanced, overdrawn, or impossible to read? Illegible numbers mean the real debt is emotional and has not been named yet.",
+    "keywords": [
+      "debt",
+      "money",
+      "obligation",
+      "fairness",
+      "settlement"
+    ]
+  },
+  {
+    "term": "Accusation",
+    "meaning": "Being blamed, or blaming someone else, for a wrongdoing. The dream stages a courtroom in the mind where guilt, innocence, and judgment are being fought over.",
+    "positive": "Truth coming to the surface. A false image cracks and responsibility can finally be placed where it belongs.",
+    "negative": "Shame, defensiveness, and scapegoating. Accusing others to avoid seeing your own part, or absorbing blame that is not yours.",
+    "jungian": "Shadow projection and a harsh inner judge. The accuser often carries the exact trait the ego refuses to own.",
+    "dream_architecture": "Is there evidence, or only shouting? Evidence means conscience. Pure shouting with no facts means a complex is prosecuting you.",
+    "keywords": [
+      "blame",
+      "guilt",
+      "judgment",
+      "shame",
+      "court"
+    ]
+  },
+  {
+    "term": "Aches",
+    "meaning": "Persistent, dull pain in the body or heart. Not a sharp injury, but a weariness that will not leave. It points to strain, grief, overwork, or a burden carried for too long without relief.",
+    "positive": "A signal to rest and repair before a small ache becomes a breakdown. The body asking for care.",
+    "negative": "Enduring pain as a lifestyle, martyrdom, and ignoring emotional hurt until it settles into the body.",
+    "jungian": "Somatic expression of psychic tension. What cannot be spoken is carried in muscle, joint, and bone.",
+    "dream_architecture": "Where does it ache? Back is burden, chest is grief, head is mental pressure, legs are resistance to moving forward.",
+    "keywords": [
+      "pain",
+      "strain",
+      "grief",
+      "burden",
+      "fatigue"
+    ]
+  },
+  {
+    "term": "Acid",
+    "meaning": "A corrosive substance that burns, dissolves, and eats through surfaces. It can also mean bitter words, a toxic environment, or a truth so sharp it strips away illusion.",
+    "positive": "Dissolution of what is false. Acid in alchemy breaks down old forms so something purer can emerge.",
+    "negative": "Bitterness and cynicism corroding relationships. A person or habit slowly eating away at your peace and self-respect.",
+    "jungian": "A dissolving agent in the alchemical process. The ego's rigid structures must be corroded before transformation.",
+    "dream_architecture": "What is the acid touching: skin, metal, paper, a relationship object? What it dissolves is what your psyche wants broken down.",
+    "keywords": [
+      "corrosion",
+      "bitterness",
+      "toxic",
+      "dissolution",
+      "burn"
+    ]
+  },
+  {
+    "term": "Acorn",
+    "meaning": "A small seed containing an entire oak. It is potential in its most concentrated form: a talent, child, idea, or identity that looks insignificant now but carries a large future inside it.",
+    "positive": "Promise and patience. You are at the beginning of something real, even if nobody else can see it yet.",
+    "negative": "Impatience and comparison. Despising small beginnings, or keeping the seed in your pocket forever instead of planting it.",
+    "jungian": "The Self in embryonic form. Individuation begins as a tiny, easily overlooked impulse toward wholeness.",
+    "dream_architecture": "Is the acorn planted, held, eaten, or lost? Planted is commitment. Held is potential you are protecting. Lost is fear you missed your chance.",
+    "keywords": [
+      "seed",
+      "potential",
+      "growth",
+      "beginning",
+      "future"
+    ]
+  },
+  {
+    "term": "Acquaintance",
+    "meaning": "A person you know but are not close to. In dreams they often represent a familiar trait, social role, or minor part of yourself that you recognize but have never truly examined.",
+    "positive": "Social ease and a wider network. New connections forming without heavy emotional demand.",
+    "negative": "Superficiality. Surrounding yourself with familiar faces while avoiding intimacy and real knowing.",
+    "jungian": "A minor complex or persona figure. Not a central archetype, but a known pattern that still influences behavior.",
+    "dream_architecture": "Does the acquaintance act out of character? When a mild person acts extreme in a dream, that trait in you is stronger than you admit.",
+    "keywords": [
+      "familiar",
+      "social",
+      "recognition",
+      "distance",
+      "connection"
+    ]
+  },
+  {
+    "term": "Acquittal",
+    "meaning": "Being found not guilty and released from blame. A charge, accusation, or heavy guilt that hung over you is lifted, in court or in conscience.",
+    "positive": "Relief, vindication, and a clean slate. You can stop defending yourself and start living again.",
+    "negative": "Escaping responsibility. Wanting to be cleared without facing the real harm or lesson involved.",
+    "jungian": "The ego freed from a tyrannical inner judge. Mercy enters the psyche where only prosecution lived before.",
+    "dream_architecture": "Who acquits you: a judge, a crowd, the victim, yourself? Self-acquittal is the deepest form, it means your own conscience has released you.",
+    "keywords": [
+      "vindication",
+      "relief",
+      "justice",
+      "innocence",
+      "freedom"
+    ]
+  },
+  {
+    "term": "Acrobat",
+    "meaning": "Balance, flexibility, and risk performed in front of others. You are walking a tightrope in life, juggling demands, or trying to land gracefully while everyone watches.",
+    "positive": "Agility and courage. You can adapt, recover from a wobble, and handle pressure with skill.",
+    "negative": "Performing to hide insecurity, taking unnecessary risks for applause, and living without stable ground under you.",
+    "jungian": "The ego balancing opposites: conscious and unconscious, duty and desire, safety and freedom. One lean too far and the act collapses.",
+    "dream_architecture": "Is there a safety net? A net means support exists even if you fall. No net means you believe one mistake will destroy everything.",
+    "keywords": [
+      "balance",
+      "risk",
+      "performance",
+      "flexibility",
+      "pressure"
+    ]
+  },
+  {
+    "term": "Actor",
+    "meaning": "Role-playing and persona. You or someone else is performing a character, which raises the question of who is real underneath the costume, script, and audience.",
+    "positive": "Creativity and empathy. Trying on new identities helps you discover parts of yourself you had not lived yet.",
+    "negative": "Inauthenticity, people-pleasing, and forgetting your own feelings because you are always in character for others.",
+    "jungian": "The persona archetype in action. The mask is necessary for society, but becomes a prison when the ego believes it is the mask.",
+    "dream_architecture": "Do you know your lines or are you improvising in panic? Forgotten lines show fear of being exposed as a fraud in a role you play daily.",
+    "keywords": [
+      "persona",
+      "role",
+      "performance",
+      "identity",
+      "mask"
+    ]
+  },
+  {
+    "term": "Adam and Eve",
+    "meaning": "Origins, innocence, temptation, and the first man and woman. This dream touches sexuality, shame, knowledge, partnership, and the moment paradise is lost and real life begins.",
+    "positive": "A new beginning in love or identity, returning to something natural and unashamed in yourself.",
+    "negative": "Guilt around desire, blame between partners, and feeling exiled from a simpler, happier state you cannot return to.",
+    "jungian": "Anima and animus in their primal form, and the fall into consciousness. Eating the fruit is the ego separating from unconscious unity.",
+    "dream_architecture": "Is the garden intact or are you already outside it? Inside is innocence. Outside the gate is consequence, work, and adult responsibility.",
+    "keywords": [
+      "origin",
+      "temptation",
+      "innocence",
+      "sexuality",
+      "paradise"
+    ]
+  },
+  {
+    "term": "Adamant Behavior",
+    "meaning": "Refusal to bend, negotiate, or be moved. Someone, often you, has drawn a hard line and will not cross it, no matter the pressure.",
+    "positive": "Conviction and a strong boundary. You finally know what you will and will not accept.",
+    "negative": "Stubbornness that blocks growth, love, and truth. Being right becomes more important than being whole.",
+    "jungian": "Ego rigidity against unconscious pressure. The psyche is pushing for change and the ego answers with a wall.",
+    "dream_architecture": "What are you refusing: a person, an apology, a door, a journey? The refused thing is usually where the growth is waiting.",
+    "keywords": [
+      "stubbornness",
+      "conviction",
+      "boundary",
+      "refusal",
+      "rigidity"
+    ]
+  },
+  {
+    "term": "ADD",
+    "meaning": "Scattered attention, restlessness, and a mind that cannot hold one thread. Tasks start and vanish, objects are lost, and everything feels urgent and unfinished at once.",
+    "positive": "A fast, associative mind that sees connections others miss. Energy looking for the right channel.",
+    "negative": "Overstimulation, shame about focus, and a life full of open loops that drain confidence.",
+    "jungian": "Fragmented ego attention pulled by multiple complexes at once. Libido is split instead of gathered into one act.",
+    "dream_architecture": "Are you in a classroom, office, or chaotic house? The setting shows where you most feel judged for how your mind works.",
+    "keywords": [
+      "attention",
+      "restlessness",
+      "focus",
+      "distraction",
+      "overload"
+    ]
+  },
+  {
+    "term": "Adder",
+    "meaning": "A venomous snake, small and hidden. It represents a poisonous influence, a biting word, envy, or a danger you only notice when you step too close.",
+    "positive": "Instinct and warning. The adder teaches respect for boundaries and for what is wild and cannot be tamed.",
+    "negative": "Venom in speech, a toxic person in the grass, or your own suppressed anger striking without warning.",
+    "jungian": "The serpent as chthonic wisdom and threat. In Jung, the snake carries healing and poison in the same body, like the unconscious itself.",
+    "dream_architecture": "Does it bite, coil, or flee? A bite means the issue has already entered you. Coiling is a warning before it does.",
+    "keywords": [
+      "snake",
+      "danger",
+      "poison",
+      "instinct",
+      "warning"
+    ]
+  },
+  {
+    "term": "Addiction",
+    "meaning": "Compulsive attachment to a substance, person, habit, or feeling that promises relief but takes control. The dream shows craving, secrecy, relapse, or the shame cycle that follows.",
+    "positive": "Honest recognition. Naming the compulsion in a dream is often the psyche asking for help and a different kind of relief.",
+    "negative": "Possession by a craving, avoidance of pain through repetition, and a life shrinking around one need.",
+    "jungian": "Possession by a complex. The ego is no longer choosing, an autonomous part of the psyche is driving.",
+    "dream_architecture": "What is the object of addiction and who supplies it? The supplier figure often represents the real emotional need underneath: comfort, power, love, or oblivion.",
+    "keywords": [
+      "compulsion",
+      "craving",
+      "control",
+      "relapse",
+      "escape"
+    ]
+  },
+  {
+    "term": "Addition",
+    "meaning": "Something is being added: numbers, people, rooms, responsibilities, or wealth. Your life is increasing in size, and the dream asks whether that increase is growth or overload.",
+    "positive": "Expansion, a new member, skill, or resource joining your life at the right time.",
+    "negative": "Accumulation without integration. More obligations, more stuff, more noise, and less space to breathe.",
+    "jungian": "Growth of psychic contents. New material from the unconscious is being added to consciousness and must be assimilated.",
+    "dream_architecture": "Is the addition wanted or forced into your house or body? A welcomed addition is growth. An intrusive one is a burden you did not consent to.",
+    "keywords": [
+      "increase",
+      "accumulation",
+      "growth",
+      "expansion",
+      "burden"
+    ]
+  },
+  {
+    "term": "Address",
+    "meaning": "Where someone lives, where a message is sent, or being addressed directly. It is about location, identity, and whether you can be found, reached, or correctly placed in the world.",
+    "positive": "Clarity about where you belong and how to reach what you need. A message finally arriving at the right place.",
+    "negative": "Feeling misdirected, unreachable, or living at an address that no longer matches who you are. Important words going to the wrong person.",
+    "jungian": "Locating a complex in psychic space. To name the address is to know where in the inner house a figure lives.",
+    "dream_architecture": "Is the address yours, forgotten, changed, or written wrong? A wrong address in a dream often means your efforts are aimed at the wrong target in waking life.",
+    "keywords": [
+      "location",
+      "identity",
+      "message",
+      "home",
+      "direction"
+    ]
+  },
+  {
+    "term": "Adieu",
+    "meaning": "A formal, final farewell. Not a casual goodbye, but a conscious closing of a chapter with a person, place, or version of yourself.",
+    "positive": "Closure with dignity. You honor what was, and release it instead of dragging it into the next chapter.",
+    "negative": "Unfinished grief, a goodbye you never got to say, or dramatizing an ending to avoid a quieter truth.",
+    "jungian": "Ritual separation from an old identity. The ego formally withdraws libido from a figure so it can be reinvested in life.",
+    "dream_architecture": "Are you waving from a train, door, shore, or grave? The vehicle of departure shows how final and how fast this separation feels.",
+    "keywords": [
+      "farewell",
+      "closure",
+      "ending",
+      "grief",
+      "release"
+    ]
+  },
+  {
+    "term": "Admiration",
+    "meaning": "Looking up to someone for a quality you value: beauty, strength, talent, kindness, or success. What you admire reveals what is waking up in you.",
+    "positive": "Inspiration and mentorship. Admiration becomes fuel to develop the same quality in yourself.",
+    "negative": "Idealization and envy. Putting someone on a pedestal while quietly diminishing yourself.",
+    "jungian": "Projection of an ideal self-image. The admired figure carries a piece of your own potential you have not claimed yet.",
+    "dream_architecture": "Are you close to the person or watching from far below? Distance in the dream mirrors how unreachable that quality feels in you.",
+    "keywords": [
+      "respect",
+      "ideal",
+      "inspiration",
+      "envy",
+      "projection"
+    ]
+  },
+  {
+    "term": "Admonishment",
+    "meaning": "Being corrected, warned, or scolded, or doing it to someone else. A voice of conscience is trying to stop a course of action before it costs you.",
+    "positive": "Useful correction. A boundary or warning that protects you from a mistake you were about to repeat.",
+    "negative": "Shame-based self-criticism. An inner parent who only speaks in blame, making you smaller instead of wiser.",
+    "jungian": "Parental complex and superego. The admonishing figure is often an internalized mother or father still governing the adult ego.",
+    "dream_architecture": "Is the voice calm or humiliating, and in front of others or private? Public scolding is about shame. Private warning is about conscience.",
+    "keywords": [
+      "warning",
+      "correction",
+      "conscience",
+      "shame",
+      "discipline"
+    ]
+  },
+  {
+    "term": "Adoption",
+    "meaning": "Choosing to take in a child, person, idea, or responsibility that was not originally yours by birth. It is about chosen belonging and committing to nurture something into your family or identity.",
+    "positive": "Generosity, chosen love, and integrating a part of yourself that once felt orphaned or unwanted.",
+    "negative": "Fear of not truly belonging, taking on a burden to prove your worth, or rescuing others while neglecting yourself.",
+    "jungian": "Integrating an orphaned part of the psyche. The adopted child is often a neglected inner child finally being claimed by the ego.",
+    "dream_architecture": "Who is adopted and who does the choosing? Adopting is agency. Being adopted is longing to be chosen and kept.",
+    "keywords": [
+      "belonging",
+      "chosen",
+      "child",
+      "responsibility",
+      "family"
+    ]
+  },
+  {
+    "term": "Adoration",
+    "meaning": "Love raised to reverence. Worshipping a person, deity, or ideal with complete devotion, beyond ordinary affection.",
+    "positive": "Sacred love and gratitude. The heart opens toward something larger than ego and selfish desire.",
+    "negative": "Idolatry. Losing yourself in another person, ignoring their flaws, and making them responsible for your meaning.",
+    "jungian": "Worship of an archetypal image. The adored figure carries anima, animus, or Self energy that belongs partly to your own psyche.",
+    "dream_architecture": "Are you kneeling, singing, offering gifts, or watching from a distance? Your posture shows whether devotion is empowering or submissive.",
+    "keywords": [
+      "devotion",
+      "reverence",
+      "worship",
+      "love",
+      "sacred"
+    ]
+  },
+  {
+    "term": "Adulation",
+    "meaning": "Excessive, flattering praise. Being showered with compliments, or showering someone else, beyond what is honest or earned.",
+    "positive": "Encouragement and being celebrated in a moment when you truly needed to hear you matter.",
+    "negative": "Inflation and manipulation. Praise used as a hook, and a self-image that collapses without constant applause.",
+    "jungian": "Persona inflation. The ego swells with collective approval and mistakes the reflection for the real Self.",
+    "dream_architecture": "Do you believe the praise in the dream or feel suspicious? Suspicion means your psyche knows flattery is covering an agenda.",
+    "keywords": [
+      "flattery",
+      "praise",
+      "inflation",
+      "approval",
+      "manipulation"
+    ]
+  },
+  {
+    "term": "Adultery",
+    "meaning": "Betrayal of a committed bond through desire for another. In dreams it is rarely only literal. It shows divided loyalty, unmet needs, secrecy, or attraction to a life you have not allowed yourself.",
+    "positive": "Honesty about desire. The dream reveals what is missing or alive in you that your current arrangement does not contain.",
+    "negative": "Guilt, secrecy, and splitting your heart between two commitments until neither is fully honored.",
+    "jungian": "Anima or animus seeking what the ego denies. The lover in the dream often personifies a disowned part of your own soul.",
+    "dream_architecture": "Who is the third person: stranger, ex, friend, coworker? A stranger is unknown desire. A known person points to a specific quality, not always that literal person.",
+    "keywords": [
+      "betrayal",
+      "desire",
+      "secrecy",
+      "divided loyalty",
+      "guilt"
+    ]
+  },
+  {
+    "term": "Advancement",
+    "meaning": "Promotion, progress, and moving up to a higher level of status, pay, skill, or responsibility. Your position in the hierarchy of life is changing.",
+    "positive": "Recognition of growth and readiness for more authority, freedom, and reward.",
+    "negative": "Ambition overriding values, fear of the new level, and imposter feelings once you arrive.",
+    "jungian": "Ego development and social ascent. The risk is climbing the collective ladder while individuation asks for a different path.",
+    "dream_architecture": "Are you climbing stairs, an elevator, a ladder, or being lifted by someone? Self-climbing is earned progress. Being lifted is favor or luck you may not trust.",
+    "keywords": [
+      "promotion",
+      "progress",
+      "ambition",
+      "status",
+      "growth"
+    ]
+  },
+  {
+    "term": "Adventurer",
+    "meaning": "The explorer, risk-taker, and seeker of experience over safety. This figure refuses a small, predictable life and heads toward the unknown.",
+    "positive": "Courage, curiosity, and a life-force that would rather live fully than merely survive.",
+    "negative": "Recklessness, restlessness, and using adventure to run from intimacy, duty, or inner stillness.",
+    "jungian": "The Hero archetype in motion. The adventurer leaves the known village of the ego to meet trials that forge a larger identity.",
+    "dream_architecture": "What landscape is being crossed: sea, desert, jungle, mountains? Each terrain is a different unconscious territory being explored.",
+    "keywords": [
+      "exploration",
+      "risk",
+      "hero",
+      "freedom",
+      "journey"
+    ]
+  },
+  {
+    "term": "Adversary",
+    "meaning": "An opponent who stands against you in conflict, competition, or argument. The adversary forces you to define what you stand for and how strong you really are.",
+    "positive": "A worthy opponent sharpens you. Conflict reveals strength, strategy, and values you did not know you had.",
+    "negative": "Projection of your own aggression and shadow onto another person, turning every disagreement into a war.",
+    "jungian": "Shadow figure confronting the ego. The adversary often carries exactly the traits you refuse to admit in yourself.",
+    "dream_architecture": "Do you fight, debate, flee, or eventually shake hands? A handshake with the adversary is integration, one of the most powerful dream endings.",
+    "keywords": [
+      "opponent",
+      "conflict",
+      "shadow",
+      "competition",
+      "strength"
+    ]
+  },
+  {
+    "term": "Adversity",
+    "meaning": "Hardship, opposition, and difficult conditions that test you. Life is not flowing, it is pressing, and the dream shows how you respond under that pressure.",
+    "positive": "Resilience and character forged under strain. Adversity as initiation, not just punishment.",
+    "negative": "Bitterness, collapse, and believing suffering is proof you are cursed or abandoned.",
+    "jungian": "Initiatory suffering in individuation. The Self often uses adversity to break an ego identity that was too small to continue.",
+    "dream_architecture": "Is the adversity weather, war, poverty, illness, or a blocked road? The form shows whether you experience hardship as fate, attack, lack, or obstruction.",
+    "keywords": [
+      "hardship",
+      "resilience",
+      "test",
+      "suffering",
+      "endurance"
+    ]
+  }
+]

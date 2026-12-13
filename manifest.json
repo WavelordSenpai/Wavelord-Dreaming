@@ -1,0 +1,23 @@
+{
+  "name": "Wavelord Dreaming",
+  "short_name": "Wavelord Dreaming",
+  "description": "Voice dream journal and Pillow AI dream interpreter with a draggable floating buddy and mini moon mode.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070712",
+  "theme_color": "#070712",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

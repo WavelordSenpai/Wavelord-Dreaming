@@ -1,110 +1,265 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wavelord Dreaming</title>
-<style>
-  *{box-sizing:border-box} body{margin:0;background:#07070f;color:#fff;font-family:system-ui,sans-serif}
-  .nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:12px 14px;background:rgba(10,10,20,.85);border-bottom:1px solid #ffffff22}
-  .nav button{background:#1a1a2e;color:#fff;border:1px solid #ffffff22;padding:8px 12px;border-radius:999px;cursor:pointer}
-  .hero{text-align:center;padding:20px 16px;background:radial-gradient(600px 300px at 50% 0%,#7c3aed55,transparent)}
-  .hero img.moon{width:110px;height:110px;object-fit:cover;border-radius:50%;box-shadow:0 0 40px #a78bfa}
-  .pill{margin:6px;padding:12px 18px;border-radius:999px;border:none;font-size:16px;cursor:pointer}
-  #recordBtn{background:#ff3b5c;color:#fff;font-size:18px;padding:14px 26px} #recordBtn.recording{background:#22c55e}
-  .wrap{max-width:520px;margin:0 auto;padding:14px} .card{background:#15152a;border:1px solid #ffffff1a;border-radius:18px;padding:14px;margin:12px 0}
-  .row{display:flex;gap:8px;flex-wrap:wrap} .row button{background:#2a2a45;color:#fff;border:1px solid #ffffff22;padding:9px 12px;border-radius:10px;cursor:pointer} .row button.primary{background:#7c3aed}
-  #output{white-space:pre-wrap;background:#0f0f1f;padding:12px;border-radius:12px;min-height:60px}
-  input{width:100%;background:#0f0f1f;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:11px}
-  .dreamItem{background:#0f0f1f;border:1px solid #ffffff1a;border-radius:14px;padding:10px;margin:8px 0}
-  .hidden{display:none!important}
-  /* DRAGGABLE BUDDY + MOON */
-  #buddy{position:fixed;right:14px;bottom:14px;z-index:50;text-align:center;touch-action:none;cursor:grab}
-  #buddy img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid #a78bfa;box-shadow:0 8px 30px #000;pointer-events:none}
-  #buddy span{display:block;font-size:12px;background:#000000aa;padding:4px 8px;border-radius:999px;margin-top:2px;pointer-events:none}
-  #buddyMenu{position:fixed;z-index:51;background:#1a1a2e;border:1px solid #ffffff33;border-radius:16px;padding:10px;width:200px;display:none;box-shadow:0 10px 40px #000}
-  #buddyMenu.open{display:block} #buddyMenu button{display:block;width:100%;text-align:left;background:#2a2a45;color:#fff;border:none;padding:10px;border-radius:10px;margin:4px 0;cursor:pointer}
-  #buddyChat{position:fixed;right:14px;bottom:100px;width:min(92vw,360px);z-index:52;background:#15152a;border:1px solid #ffffff33;border-radius:18px;padding:12px;display:none}
-  #buddyChat.open{display:block} #buddyLog{max-height:200px;overflow:auto;background:#0f0f1f;border-radius:12px;padding:10px;white-space:pre-wrap;margin-bottom:8px;font-size:14px}
-  body.mini .nav, body.mini .hero, body.mini .wrap{display:none}
-  #miniMoon{position:fixed;left:14px;bottom:14px;z-index:60;display:none;touch-action:none;cursor:grab;text-align:center}
-  body.mini #miniMoon{display:block} #miniMoon img{width:78px;height:78px;object-fit:cover;border-radius:50%;box-shadow:0 0 30px #a78bfa;pointer-events:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wavelord Dreaming</title>
+  <meta name="description" content="Voice dream journal and Pillow AI dream interpreter with a draggable floating buddy and mini moon mode.">
+  <meta property="og:title" content="Wavelord Dreaming">
+  <meta property="og:description" content="Voice dream journal and Pillow AI dream interpreter with a draggable floating buddy and mini moon mode.">
+  <meta name="theme-color" content="#070712">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="nav"><b>🌊 Wavelord</b><button onclick="showPage('home')">Home</button><button onclick="showPage('dreams')">Dreams</button><button onclick="enterMini()">🌙 Minimize</button></div>
+  <!-- ================= FULL APP SHELL ================= -->
+  <div id="appShell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="assets/moon.png" alt="Wavelord Moon">
+          <div class="brand-text">
+            <span class="brand-title">Wavelord Dreaming</span>
+            <span class="brand-sub" id="syncLabel">Ready</span>
+          </div>
+        </div>
+        <button id="exitAppBtn" class="exit-btn" type="button" title="Collapse into floating bubble">
+          <span>Exit</span>
+        </button>
+      </div>
+      <nav class="tabs-bar" aria-label="Primary sections">
+        <button class="tab-btn active" data-tab="journal" type="button">🌙 Journal</button>
+        <button class="tab-btn" data-tab="pillow" type="button">💤 Pillow AI</button>
+        <button class="tab-btn" data-tab="symbols" type="button">📖 Symbols</button>
+      </nav>
+    </header>
 
-<div id="page-home">
-  <div class="hero"><img class="moon" src="moon.png"><h1>Wavelord Dreaming</h1><p>Tap Record. Talk. Pillow remembers.</p><button id="recordBtn" class="pill" onclick="toggleRecord()">● RECORD</button><div class="card" style="text-align:left"><div id="output">Ready...</div></div></div>
-  <div class="wrap"><div class="card"><h3>💤 Pillow Buddy</h3><p style="opacity:.8">Drag Pillow anywhere. Tap Pillow for Record / Home / Dreams / Chat. Tap Moon to minimize.</p></div></div>
-</div>
-<div id="page-dreams" class="hidden"><div class="wrap"><div class="card"><h3>🌙 Saved Dreams</h3><div id="dreamList"></div></div></div></div>
+    <main class="main-wrap">
+      <!-- ===== TAB 1: HOME - DREAM JOURNAL ===== -->
+      <section id="tab-journal">
 
-<!-- BUDDY - DRAGGABLE -->
-<div id="buddy"><img src="pillow.png"><span>💤 Pillow</span></div>
-<div id="buddyMenu">
-  <b>💤 Pillow Menu</b>
-  <button onclick="closeBuddyMenu();toggleRecord()">● Record Dream</button>
-  <button onclick="closeBuddyMenu();exitMini();showPage('home')">🏠 Go Home</button>
-  <button onclick="closeBuddyMenu();exitMini();showPage('dreams')">🌙 My Dreams</button>
-  <button onclick="closeBuddyMenu();openBuddyChat()">💬 Ask Pillow AI</button>
-  <button onclick="closeBuddyMenu();enterMini()">🌙 Minimize to Moon</button>
-  <button onclick="closeBuddyMenu()">✕ Close</button>
-</div>
-<div id="buddyChat"><b>💤 Pillow AI</b> <button style="float:right;background:none;border:none;color:#fff" onclick="openBuddyChat()">✕</button><div id="buddyLog">Hi, I'm Pillow ✨ Tell me a dream.</div><input id="buddyInput" placeholder="Tell Pillow your dream..."><div class="row" style="margin-top:8px"><button class="primary" onclick="askBuddy()">Ask Pillow</button><button onclick="askBuddyFromLast()">Use Last Transcription</button></div></div>
+        <div class="card hero-card">
+          <img class="hero-moon" src="assets/moon.png" alt="Moon">
+          <h1>Dream Journal</h1>
+          <p>Hold to capture your dream the moment you wake up.</p>
+          <div class="capture-actions">
+            <button id="holdSpeakBtn" type="button">
+              <span id="holdSpeakIcon">🎙️</span>
+              <span id="holdSpeakText">Hold To Speak</span>
+            </button>
+            <button id="typeManualBtn" class="secondary-btn" type="button">
+              ✍️ Type Manually
+            </button>
+            <button id="grantMicBtn" class="action-btn" type="button" style="display:none; justify-content:center; background:rgba(139,92,246,0.22); border-color:#a78bfa; color:#ede9fe; min-height:46px;">
+              🎙️ Allow Microphone Permission
+            </button>
+          </div>
+          <div id="captureStatus" class="status-line"></div>
+        </div>
 
-<!-- MINI MOON - DRAGGABLE -->
-<div id="miniMoon"><img src="moon.png"><div style="font-size:12px;background:#000000aa;padding:4px 8px;border-radius:999px">Drag me • Tap for menu</div><div id="miniStatus" style="font-size:12px;margin-top:4px"></div></div>
+        <div class="controls-bar">
+          <div class="search-box">
+            <input id="dreamSearchInput" class="input-field" type="search" placeholder="Search dreams, feelings, or AI notes...">
+          </div>
+          <div class="view-toggle" role="group" aria-label="Journal view mode">
+            <button id="listViewBtn" class="active" type="button">List</button>
+            <button id="calViewBtn" type="button">Calendar</button>
+          </div>
+        </div>
 
-<script>
-let mediaRecorder,chunks=[],isRecording=false,lastText="";
-let dreams=JSON.parse(localStorage.getItem('wavelord_dreams')||'[]');
-function showPage(n){['home','dreams'].forEach(p=>document.getElementById('page-'+p).classList.toggle('hidden',p!==n)); if(n==='dreams')renderDreams();}
-function enterMini(){document.body.classList.add('mini');} function exitMini(){document.body.classList.remove('mini');}
-function closeBuddyMenu(){document.getElementById('buddyMenu').classList.remove('open');}
-function openBuddyChat(){document.getElementById('buddyChat').classList.toggle('open'); closeBuddyMenu();}
-function setOutput(t){document.getElementById('output').textContent=t; document.getElementById('miniStatus').textContent=t.slice(0,60);}
+        <div id="calendarSection" class="card hidden" style="margin-bottom:14px;">
+          <div class="cal-head">
+            <button id="calPrevBtn" class="action-btn" type="button">‹ Prev</button>
+            <h2 id="calMonthTitle">Month</h2>
+            <button id="calNextBtn" class="action-btn" type="button">Next ›</button>
+          </div>
+          <div class="cal-weekdays">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <div id="calDayFilterRow" class="hidden" style="margin-top:12px; display:flex; align-items:center; justify-content:space-between;">
+            <span id="calSelectedLabel" style="font-size:14px; color:#ddd6fe;"></span>
+            <button id="calClearDayBtn" class="action-btn" type="button">Show Whole Month</button>
+          </div>
+        </div>
 
-// --- DRAG LOGIC (works for Buddy + Moon, tap vs drag) ---
-function makeDraggable(el, onTap){
-  let x=0,y=0,startX=0,startY=0,dragging=false,moved=false;
-  const start=(e)=>{const p=e.touches?e.touches[0]:e; startX=p.clientX; startY=p.clientY; const r=el.getBoundingClientRect(); x=r.left; y=r.top; dragging=true; moved=false;};
-  const move=(e)=>{if(!dragging)return; const p=e.touches?e.touches[0]:e; const dx=p.clientX-startX, dy=p.clientY-startY; if(Math.abs(dx)>6||Math.abs(dy)>6)moved=true; el.style.left=(x+dx)+'px'; el.style.top=(y+dy)+'px'; el.style.right='auto'; el.style.bottom='auto';};
-  const end=()=>{dragging=false; if(!moved && onTap) onTap();};
-  el.addEventListener('touchstart',start,{passive:true}); el.addEventListener('touchmove',move,{passive:true}); el.addEventListener('touchend',end);
-  el.addEventListener('mousedown',start); window.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
-}
-makeDraggable(document.getElementById('buddy'), ()=>{
-  const m=document.getElementById('buddyMenu');
-  const r=document.getElementById('buddy').getBoundingClientRect();
-  m.style.left=Math.max(8, r.left-130)+'px'; m.style.top=Math.max(8, r.top-230)+'px'; m.style.right='auto'; m.style.bottom='auto';
-  m.classList.toggle('open');
-});
-makeDraggable(document.getElementById('miniMoon'), ()=>{
-  const m=document.getElementById('buddyMenu');
-  const r=document.getElementById('miniMoon').getBoundingClientRect();
-  m.style.left=(r.left+10)+'px'; m.style.top=(r.top-230)+'px'; m.classList.toggle('open');
-});
+        <div id="dreamList" class="dream-list"></div>
+      </section>
 
-async function toggleRecord(){
-  if(!isRecording){
-    try{const s=await navigator.mediaDevices.getUserMedia({audio:true}); mediaRecorder=new MediaRecorder(s); chunks=[]; mediaRecorder.ondataavailable=e=>chunks.push(e.data); mediaRecorder.onstop=sendAudio; mediaRecorder.start(); isRecording=true; document.getElementById('recordBtn').textContent='■ STOP'; setOutput('Listening...');}
-    catch(e){setOutput('Mic blocked: '+e.message);}
-  } else { mediaRecorder.stop(); isRecording=false; document.getElementById('recordBtn').textContent='● RECORD'; setOutput('Transcribing...'); }
-}
-async function sendAudio(){
-  const blob=new Blob(chunks,{type:'audio/webm'}); const reader=new FileReader(); reader.readAsDataURL(blob);
-  reader.onloadend=async()=>{ const id=Date.now(); dreams.unshift({id,date:new Date().toLocaleString(),audio:reader.result,text:'',ai:''}); localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); renderDreams();
-    try{const res=await fetch('/.netlify/functions/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:reader.result})}); const data=await res.json(); const text=data.text||JSON.stringify(data); lastText=text; dreams[0].text=text; localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); renderDreams(); setOutput('You said: '+text);}
-    catch(e){setOutput('Transcribe failed: '+e.message);} };
-}
-function renderDreams(){const el=document.getElementById('dreamList'); if(!dreams.length){el.innerHTML='<p style="opacity:.6">No dreams yet.</p>';return;} el.innerHTML=dreams.map((d,i)=>`<div class="dreamItem"><small>${d.date}</small><br><b>${d.text?d.text.slice(0,120):'Audio saved - tap Transcribe'}</b>${d.ai?`<div>💤 Pillow: ${d.ai.slice(0,200)}</div>`:''}<div class="row" style="margin-top:8px"><button onclick="playDream(${i})">▶ Play</button><button onclick="transcribeDream(${i})">Transcribe</button><button class="primary" onclick="askAiDream(${i})">Ask Pillow</button><button onclick="deleteDream(${i})">🗑</button></div></div>`).join('');}
-function playDream(i){new Audio(dreams[i].audio).play();}
-async function transcribeDream(i){setOutput('Transcribing...'); const res=await fetch('/.netlify/functions/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:dreams[i].audio})}); const data=await res.json(); dreams[i].text=data.text||JSON.stringify(data); lastText=dreams[i].text; localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); renderDreams(); setOutput('You said: '+dreams[i].text);}
-async function askAiDream(i){const text=dreams[i].text||lastText; if(!text){setOutput('Transcribe first.');return;} setOutput('Asking Pillow...'); try{const res=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})}); const data=await res.json(); const reply=data.reply||data.text||JSON.stringify(data); dreams[i].ai=reply; localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); renderDreams(); setOutput('AI: '+reply);}catch(e){setOutput('AI failed: '+e.message);} }
-function deleteDream(i){dreams.splice(i,1); localStorage.setItem('wavelord_dreams',JSON.stringify(dreams)); renderDreams();}
-async function askBuddy(){const inp=document.getElementById('buddyInput'); const msg=inp.value.trim(); if(!msg)return; document.getElementById('buddyLog').textContent+='\n\nYou: '+msg; inp.value=''; try{const res=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})}); const data=await res.json(); document.getElementById('buddyLog').textContent+='\n\nPillow: '+(data.reply||data.text||JSON.stringify(data));}catch(e){document.getElementById('buddyLog').textContent+='\n\nFailed: '+e.message;}}
-function askBuddyFromLast(){document.getElementById('buddyInput').value=lastText||(dreams[0]?.text||''); openBuddyChat();}
-renderDreams();
-</script>
+      <!-- ===== TAB 2: PILLOW AI ===== -->
+      <section id="tab-pillow" class="hidden">
+        <div class="card ai-chat-card">
+          <div class="ai-header">
+            <img src="assets/pillow.png" alt="Pillow AI">
+            <div>
+              <h2 style="margin:0; font-size:20px;">Pillow AI</h2>
+              <div style="font-size:13px; color:var(--muted);">Answers using your saved dream journal history</div>
+            </div>
+          </div>
+
+          <div class="ai-prompts">
+            <button class="prompt-chip" type="button" data-prompt="What patterns or recurring symbols appear across my dream journal?">Find patterns in my dreams</button>
+            <button class="prompt-chip" type="button" data-prompt="How do my mood and sleep quality connect across my recent dreams?">Mood &amp; sleep insights</button>
+            <button class="prompt-chip" type="button" data-prompt="Summarize my most lucid or memorable dreams so far.">Review my lucid dreams</button>
+          </div>
+
+          <div id="pillowChatLog" class="chat-log"></div>
+
+          <div class="chat-input-row">
+            <input id="pillowChatInput" class="input-field" type="text" placeholder="Ask Pillow about your dreams...">
+            <button id="pillowTabMicBtn" class="action-btn" type="button" title="Speak to Pillow" style="min-width:48px; min-height:48px; border-radius:14px; font-size:18px; background:var(--surface-3); border:1px solid var(--border-strong);">🎙️</button>
+            <button id="pillowChatSend" class="primary-btn" type="button">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 3: DREAM SYMBOLS LIBRARY ===== -->
+      <section id="tab-symbols" class="hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0; font-size:20px;">Dream Symbols Library</h2>
+              <div style="font-size:13px; color:var(--muted);">Letter-by-letter dream dictionary</div>
+            </div>
+            <span id="symbolRangeBadge" class="range-badge">Loading...</span>
+          </div>
+
+          <div class="controls-bar" style="margin-bottom:12px;">
+            <div class="search-box">
+              <input id="symbolSearchInput" class="input-field" type="search" placeholder="Search symbols by term or keyword...">
+            </div>
+          </div>
+
+          <div class="letter-bar" id="symbolLetterBar"></div>
+        </div>
+
+        <div id="symbolsGrid" class="symbols-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MANUAL / EDIT DREAM MODAL ================= -->
+  <div id="dreamModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dreamModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="dreamModalTitle">New Dream Entry</h2>
+        <button id="closeDreamModal" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="dreamForm">
+        <input type="hidden" id="entryId">
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="entryDate">Date</label>
+            <input id="entryDate" class="input-field" type="date" required>
+          </div>
+          <div>
+            <label class="field-label" for="entryWakeTime">Time Woke Up</label>
+            <input id="entryWakeTime" class="input-field" type="time" required>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="entryTitle">Title</label>
+          <input id="entryTitle" class="input-field" type="text" placeholder="Give this dream a short title...">
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="entryText">Dream Text</label>
+          <textarea id="entryText" class="input-field" rows="5" placeholder="Describe everything you remember—places, feelings, people, colors..." required></textarea>
+        </div>
+
+        <label class="field-label">Mood on Waking (1–5)</label>
+        <div class="scale-row" id="moodScale">
+          <button type="button" class="scale-btn" data-val="1">1<small>Heavy</small></button>
+          <button type="button" class="scale-btn" data-val="2">2<small>Uneasy</small></button>
+          <button type="button" class="scale-btn active" data-val="3">3<small>Neutral</small></button>
+          <button type="button" class="scale-btn" data-val="4">4<small>Warm</small></button>
+          <button type="button" class="scale-btn" data-val="5">5<small>Peaceful</small></button>
+        </div>
+
+        <label class="field-label">Sleep Quality (1–5)</label>
+        <div class="scale-row" id="sleepScale">
+          <button type="button" class="scale-btn" data-val="1">1<small>Broken</small></button>
+          <button type="button" class="scale-btn" data-val="2">2<small>Light</small></button>
+          <button type="button" class="scale-btn active" data-val="3">3<small>Okay</small></button>
+          <button type="button" class="scale-btn" data-val="4">4<small>Rested</small></button>
+          <button type="button" class="scale-btn" data-val="5">5<small>Deep</small></button>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="field-label" for="entryLucidity" style="margin:0;">Lucidity</label>
+            <span id="lucidityValLabel" style="font-size:14px; font-weight:700; color:#c4b5fd;">0%</span>
+          </div>
+          <input id="entryLucidity" class="lucidity-slider" type="range" min="0" max="100" step="5" value="0">
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button id="cancelDreamModal" class="secondary-btn" type="button">Cancel</button>
+          <button class="primary-btn" type="submit">Save Dream</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SYMBOL DETAIL MODAL ================= -->
+  <div id="symbolModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="symbolDetailTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="symbolDetailTitle">Symbol</h2>
+          <div id="symbolDetailCat" style="font-size:13px; color:#c4b5fd; margin-top:2px;"></div>
+        </div>
+        <button id="closeSymbolModal" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="symbolDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING BUBBLE ================= -->
+  <div id="dreamBubbleWrap" aria-label="Floating Dream Bubble">
+    <button id="bubbleOrbBtn" class="bubble-orb" type="button" aria-label="Open Bubble Menu">
+      <span class="bubble-orb-inner">
+        <img src="assets/pillow.png" alt="Pillow Bubble">
+      </span>
+    </button>
+  </div>
+
+  <!-- Bubble Action Menu Modal -->
+  <div id="bubbleMenuModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bubbleMenuTitle">
+    <div class="modal-panel" style="max-width:320px; text-align:center;">
+      <div class="modal-head" style="margin-bottom:10px;">
+        <h2 id="bubbleMenuTitle" style="font-size:18px;">💤 Pillow Buddy</h2>
+        <button id="closeBubbleMenu" class="close-x" type="button" style="min-width:36px; min-height:36px;">✕</button>
+      </div>
+      <div id="bubbleMenuOptions" style="display:flex; flex-direction:column; gap:10px;">
+        <button id="bubbleMenuReturn" class="primary-btn" type="button" style="width:100%;">🏠 Return to App</button>
+        <button id="bubbleMenuTalk" class="secondary-btn" type="button" style="width:100%;">💬 Talk to AI</button>
+        <button id="bubbleMenuMinimize" class="danger-btn" type="button" style="width:100%; background:rgba(124,58,237,0.25); border-color:rgba(167,139,250,0.4); color:#ede9fe;">🌙 Minimize / Collapse App</button>
+        <button id="bubbleMenuExit" class="danger-btn" type="button" style="width:100%;">✕ Exit App</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bubbleAiPanel" role="dialog" aria-label="Pillow Bubble AI">
+    <div class="bubble-ai-head">
+      <span>💤 Pillow AI</span>
+      <button id="closeBubbleAiBtn" class="close-x" style="min-width:34px; min-height:34px; font-size:14px;" type="button">✕</button>
+    </div>
+    <div id="bubbleAiLog" class="bubble-ai-log">Ask me anything about your dreams.</div>
+    <div class="bubble-ai-controls">
+      <input id="bubbleAiInput" type="text" placeholder="Talk to Pillow..." style="flex:1; min-height:42px; padding:8px 10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:13px; color:#fff;">
+      <button id="bubbleMicBtn" class="bubble-mic-btn" type="button" title="Speak to transcribe" style="min-width:44px; min-height:42px; border-radius:10px; background:var(--surface-3); border:1px solid var(--border-strong); font-size:16px;">🎙️</button>
+      <button id="bubbleAiSend" class="bubble-send-btn" type="button" style="min-height:42px; padding:0 12px; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; font-size:13px;">Ask</button>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast hidden"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
