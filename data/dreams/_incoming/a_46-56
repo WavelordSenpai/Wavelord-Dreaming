@@ -1,0 +1,101 @@
+[
+{
+  "term": "Adieu",
+  "meaning": "A formal, final farewell. Not a casual goodbye, but a conscious closing of a chapter with a person, place, or version of yourself.",
+  "positive": "Closure with dignity. You honor what was, and release it instead of dragging it into the next chapter.",
+  "negative": "Unfinished grief, a goodbye you never got to say, or dramatizing an ending to avoid a quieter truth.",
+  "jungian": "Ritual separation from an old identity. The ego formally withdraws libido from a figure so it can be reinvested in life.",
+  "dream_architecture": "Are you waving from a train, door, shore, or grave? The vehicle of departure shows how final and how fast this separation feels.",
+  "keywords": ["farewell", "closure", "ending", "grief", "release"]
+},
+{
+  "term": "Admiration",
+  "meaning": "Looking up to someone for a quality you value: beauty, strength, talent, kindness, or success. What you admire reveals what is waking up in you.",
+  "positive": "Inspiration and mentorship. Admiration becomes fuel to develop the same quality in yourself.",
+  "negative": "Idealization and envy. Putting someone on a pedestal while quietly diminishing yourself.",
+  "jungian": "Projection of an ideal self-image. The admired figure carries a piece of your own potential you have not claimed yet.",
+  "dream_architecture": "Are you close to the person or watching from far below? Distance in the dream mirrors how unreachable that quality feels in you.",
+  "keywords": ["respect", "ideal", "inspiration", "envy", "projection"]
+},
+{
+  "term": "Admonishment",
+  "meaning": "Being corrected, warned, or scolded, or doing it to someone else. A voice of conscience is trying to stop a course of action before it costs you.",
+  "positive": "Useful correction. A boundary or warning that protects you from a mistake you were about to repeat.",
+  "negative": "Shame-based self-criticism. An inner parent who only speaks in blame, making you smaller instead of wiser.",
+  "jungian": "Parental complex and superego. The admonishing figure is often an internalized mother or father still governing the adult ego.",
+  "dream_architecture": "Is the voice calm or humiliating, and in front of others or private? Public scolding is about shame. Private warning is about conscience.",
+  "keywords": ["warning", "correction", "conscience", "shame", "discipline"]
+},
+{
+  "term": "Adoption",
+  "meaning": "Choosing to take in a child, person, idea, or responsibility that was not originally yours by birth. It is about chosen belonging and committing to nurture something into your family or identity.",
+  "positive": "Generosity, chosen love, and integrating a part of yourself that once felt orphaned or unwanted.",
+  "negative": "Fear of not truly belonging, taking on a burden to prove your worth, or rescuing others while neglecting yourself.",
+  "jungian": "Integrating an orphaned part of the psyche. The adopted child is often a neglected inner child finally being claimed by the ego.",
+  "dream_architecture": "Who is adopted and who does the choosing? Adopting is agency. Being adopted is longing to be chosen and kept.",
+  "keywords": ["belonging", "chosen", "child", "responsibility", "family"]
+},
+{
+  "term": "Adoration",
+  "meaning": "Love raised to reverence. Worshipping a person, deity, or ideal with complete devotion, beyond ordinary affection.",
+  "positive": "Sacred love and gratitude. The heart opens toward something larger than ego and selfish desire.",
+  "negative": "Idolatry. Losing yourself in another person, ignoring their flaws, and making them responsible for your meaning.",
+  "jungian": "Worship of an archetypal image. The adored figure carries anima, animus, or Self energy that belongs partly to your own psyche.",
+  "dream_architecture": "Are you kneeling, singing, offering gifts, or watching from a distance? Your posture shows whether devotion is empowering or submissive.",
+  "keywords": ["devotion", "reverence", "worship", "love", "sacred"]
+},
+{
+  "term": "Adulation",
+  "meaning": "Excessive, flattering praise. Being showered with compliments, or showering someone else, beyond what is honest or earned.",
+  "positive": "Encouragement and being celebrated in a moment when you truly needed to hear you matter.",
+  "negative": "Inflation and manipulation. Praise used as a hook, and a self-image that collapses without constant applause.",
+  "jungian": "Persona inflation. The ego swells with collective approval and mistakes the reflection for the real Self.",
+  "dream_architecture": "Do you believe the praise in the dream or feel suspicious? Suspicion means your psyche knows flattery is covering an agenda.",
+  "keywords": ["flattery", "praise", "inflation", "approval", "manipulation"]
+},
+{
+  "term": "Adultery",
+  "meaning": "Betrayal of a committed bond through desire for another. In dreams it is rarely only literal. It shows divided loyalty, unmet needs, secrecy, or attraction to a life you have not allowed yourself.",
+  "positive": "Honesty about desire. The dream reveals what is missing or alive in you that your current arrangement does not contain.",
+  "negative": "Guilt, secrecy, and splitting your heart between two commitments until neither is fully honored.",
+  "jungian": "Anima or animus seeking what the ego denies. The lover in the dream often personifies a disowned part of your own soul.",
+  "dream_architecture": "Who is the third person: stranger, ex, friend, coworker? A stranger is unknown desire. A known person points to a specific quality, not always that literal person.",
+  "keywords": ["betrayal", "desire", "secrecy", "divided loyalty", "guilt"]
+},
+{
+  "term": "Advancement",
+  "meaning": "Promotion, progress, and moving up to a higher level of status, pay, skill, or responsibility. Your position in the hierarchy of life is changing.",
+  "positive": "Recognition of growth and readiness for more authority, freedom, and reward.",
+  "negative": "Ambition overriding values, fear of the new level, and imposter feelings once you arrive.",
+  "jungian": "Ego development and social ascent. The risk is climbing the collective ladder while individuation asks for a different path.",
+  "dream_architecture": "Are you climbing stairs, an elevator, a ladder, or being lifted by someone? Self-climbing is earned progress. Being lifted is favor or luck you may not trust.",
+  "keywords": ["promotion", "progress", "ambition", "status", "growth"]
+},
+{
+  "term": "Adventurer",
+  "meaning": "The explorer, risk-taker, and seeker of experience over safety. This figure refuses a small, predictable life and heads toward the unknown.",
+  "positive": "Courage, curiosity, and a life-force that would rather live fully than merely survive.",
+  "negative": "Recklessness, restlessness, and using adventure to run from intimacy, duty, or inner stillness.",
+  "jungian": "The Hero archetype in motion. The adventurer leaves the known village of the ego to meet trials that forge a larger identity.",
+  "dream_architecture": "What landscape is being crossed: sea, desert, jungle, mountains? Each terrain is a different unconscious territory being explored.",
+  "keywords": ["exploration", "risk", "hero", "freedom", "journey"]
+},
+{
+  "term": "Adversary",
+  "meaning": "An opponent who stands against you in conflict, competition, or argument. The adversary forces you to define what you stand for and how strong you really are.",
+  "positive": "A worthy opponent sharpens you. Conflict reveals strength, strategy, and values you did not know you had.",
+  "negative": "Projection of your own aggression and shadow onto another person, turning every disagreement into a war.",
+  "jungian": "Shadow figure confronting the ego. The adversary often carries exactly the traits you refuse to admit in yourself.",
+  "dream_architecture": "Do you fight, debate, flee, or eventually shake hands? A handshake with the adversary is integration, one of the most powerful dream endings.",
+  "keywords": ["opponent", "conflict", "shadow", "competition", "strength"]
+},
+{
+  "term": "Adversity",
+  "meaning": "Hardship, opposition, and difficult conditions that test you. Life is not flowing, it is pressing, and the dream shows how you respond under that pressure.",
+  "positive": "Resilience and character forged under strain. Adversity as initiation, not just punishment.",
+  "negative": "Bitterness, collapse, and believing suffering is proof you are cursed or abandoned.",
+  "jungian": "Initiatory suffering in individuation. The Self often uses adversity to break an ego identity that was too small to continue.",
+  "dream_architecture": "Is the adversity weather, war, poverty, illness, or a blocked road? The form shows whether you experience hardship as fate, attack, lack, or obstruction.",
+  "keywords": ["hardship", "resilience", "test", "suffering", "endurance"]
+}
+]
