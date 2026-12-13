@@ -1,0 +1,83 @@
+[
+{
+  "term": "Abundance",
+  "meaning": "Fullness, plenty, and provision. Tables overflowing, money, food, land, or love in excess. The dream asks whether you believe life can actually supply what you need, or whether you live in scarcity even when you have enough.",
+  "positive": "Gratitude, generosity, and trust. A fertile period where effort, creativity, or relationships are bearing fruit.",
+  "negative": "Greed, waste, and fear of loss. Having plenty but still hoarding, or feeling overwhelmed by too much choice and responsibility.",
+  "jungian": "The Great Mother as nourishing source. Abundance is libido flowing freely instead of being blocked by fear.",
+  "dream_architecture": "Is the abundance yours to share or locked away? A feast with others is communal wealth. A vault you guard alone is wealth turned into anxiety.",
+  "keywords": ["plenty", "provision", "wealth", "gratitude", "fertility"]
+},
+{
+  "term": "Abuse",
+  "meaning": "Misuse of power and violation of boundaries. Being abused, witnessing it, or abusing someone else in a dream points to a pattern of harm, control, or disrespect that is active in your life or your history.",
+  "positive": "Recognition. The dream names the dynamic clearly so you can stop normalizing it and set a boundary.",
+  "negative": "Repeating victim and abuser roles, internalized cruelty toward yourself, and staying where your dignity is being eroded.",
+  "jungian": "A tyrannical complex dominating the ego. An inner persecutor, often formed from a real authority figure, now runs your self-talk.",
+  "dream_architecture": "Who has the power and can you leave the room? Locked doors and no exit show entrapment. Finding a door, voice, or ally shows agency returning.",
+  "keywords": ["power", "boundaries", "harm", "control", "trauma"]
+},
+{
+  "term": "Abyss",
+  "meaning": "A bottomless depth, cliff edge, or dark void you are staring into. It is the unknown in its most terrifying form: death, meaninglessness, madness, or a truth you cannot unsee once you look.",
+  "positive": "Courage to descend. Every real transformation requires facing a depth the ego cannot control.",
+  "negative": "Existential dread, depression, and fear of falling apart with nothing to hold onto.",
+  "jungian": "Confrontation with the collective unconscious as vast and formless. The ego meets something far larger than itself.",
+  "dream_architecture": "Do you fall, jump, get pushed, or just look? Falling is loss of control, jumping is a chosen descent, being pushed is a crisis forced on you.",
+  "keywords": ["depth", "void", "unknown", "descent", "fear"]
+},
+{
+  "term": "Academy",
+  "meaning": "School, training, and being evaluated by a system. You are learning rules, being tested, or trying to earn a place among people who seem to know more than you.",
+  "positive": "Discipline, mentorship, and initiation into a craft or a higher level of thinking.",
+  "negative": "Conformity, shame about not measuring up, and valuing grades or credentials over real understanding.",
+  "jungian": "Initiation into collective values. The academy is society training the persona, which the Self may later need to outgrow.",
+  "dream_architecture": "Are you a student, teacher, or outsider looking through the window? Your position shows whether you feel inside the system or excluded from it.",
+  "keywords": ["learning", "school", "evaluation", "discipline", "initiation"]
+},
+{
+  "term": "Acceleration",
+  "meaning": "Speed increasing beyond your comfort. A car, train, body, or life itself moving faster and faster, with less time to think or steer.",
+  "positive": "Momentum and breakthrough. Energy that was stuck is finally moving toward a goal.",
+  "negative": "Rushing, impulsiveness, and burnout. You are being carried by urgency instead of choosing your direction.",
+  "jungian": "Libido moving faster than the ego can integrate it. Inflation of energy without a container to hold it.",
+  "dream_architecture": "Do the brakes work? Working brakes mean you still have agency. Failed brakes are a classic sign you feel life is out of control.",
+  "keywords": ["speed", "momentum", "urgency", "control", "burnout"]
+},
+{
+  "term": "Accent",
+  "meaning": "How a voice sounds and where it marks you as being from. Noticing an accent, losing yours, or suddenly speaking with a different one is about identity, belonging, and being judged by how you present.",
+  "positive": "Pride in origin and a voice that carries your history honestly.",
+  "negative": "Shame, code-switching to be accepted, or feeling like an outsider every time you open your mouth.",
+  "jungian": "Persona and cultural complex. The accent is the audible mask, revealing which tribe the psyche thinks you belong to.",
+  "dream_architecture": "Who comments on the accent? Mockery means social shame is active. Curiosity means difference is being met with interest, not rejection.",
+  "keywords": ["voice", "identity", "belonging", "difference", "culture"]
+},
+{
+  "term": "Acceptance",
+  "meaning": "Being received, approved, or let in, or finally accepting a truth about yourself or a situation. The dream centers on the relief or pain of belonging.",
+  "positive": "Integration and peace. You stop fighting reality or hiding a part of yourself to earn love.",
+  "negative": "Approval-seeking. Changing who you are, staying silent, or tolerating mistreatment just to be accepted.",
+  "jungian": "Integration rather than repression. The ego accepts a shadow or anima/animus content instead of exiling it.",
+  "dream_architecture": "Who accepts you and on what condition? Unconditional welcome is Self-acceptance. Acceptance with strings attached is persona bargaining.",
+  "keywords": ["belonging", "approval", "integration", "peace", "rejection"]
+},
+{
+  "term": "Accident",
+  "meaning": "A sudden crash, fall, injury, or mishap that interrupts normal life. It exposes inattention, inner conflict, or a course you are on that cannot continue safely.",
+  "positive": "A wake-up call that prevents a larger disaster. The interruption forces a needed change in direction.",
+  "negative": "Self-sabotage disguised as bad luck, recklessness, and ignoring warning signs until something breaks.",
+  "jungian": "A complex breaking through into action. What the ego would not face consciously arranges an event to be faced.",
+  "dream_architecture": "Were you driver, passenger, or witness? Driver means your choices are involved. Passenger means you feel carried by someone else's choices.",
+  "keywords": ["disruption", "warning", "crash", "chance", "sabotage"]
+},
+{
+  "term": "Acclaim",
+  "meaning": "Applause, praise, fame, and public recognition. You are being seen and celebrated, or desperately wanting to be, for something you did or who you are.",
+  "positive": "Validation of real work and talent. Healthy pride in being recognized by your community.",
+  "negative": "Vanity and dependence on praise. Your worth rises and falls with the audience, and silence feels like failure.",
+  "jungian": "Persona rewarded by the collective. The danger is identifying with the applauded image and losing the private Self.",
+  "dream_architecture": "Is the applause genuine, forced, or suddenly stopping? A crowd that turns cold shows fear that approval is fragile and conditional.",
+  "keywords": ["recognition", "fame", "praise", "validation", "audience"]
+}
+]
