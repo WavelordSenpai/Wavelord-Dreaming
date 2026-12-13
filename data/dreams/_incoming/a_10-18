@@ -1,0 +1,83 @@
+[
+{
+  "term": "Abjectness",
+  "meaning": "Feeling cast down, low, ashamed, or unworthy. The dream puts you in a degraded position to show where your self-respect has collapsed or where you fear others see you that way.",
+  "positive": "Humility. A humbled ego can finally learn, ask for help, and rebuild on honest ground.",
+  "negative": "Internalized shame and contempt. You may be treating yourself as worthless because of failure, poverty, rejection, or a past mistake.",
+  "jungian": "The ego brought low before the Self. Inflation is punctured so a more real identity can form.",
+  "dream_architecture": "Are you on the ground, in rags, begging, or being looked down on from above? Height in the dream shows the power gap you feel in waking life.",
+  "keywords": ["shame", "humility", "worthlessness", "low status", "rejection"]
+},
+{
+  "term": "Abode",
+  "meaning": "Where you live in the dream is where you live psychologically. Your abode shows your current identity, security, and state of mind, not just your physical house.",
+  "positive": "Belonging and stability. You have a place in the world and within yourself.",
+  "negative": "Feeling displaced, homeless inside, or trapped in a living situation that does not reflect who you are becoming.",
+  "jungian": "The house as a map of the psyche. Rooms are complexes, the basement is the unconscious, the attic is memory and spirit.",
+  "dream_architecture": "Is the abode yours, borrowed, ruined, luxurious, or unknown? Ownership shows how much of your own life you feel you actually possess.",
+  "keywords": ["home", "identity", "belonging", "security", "psyche"]
+},
+{
+  "term": "Abortion",
+  "meaning": "Something ends before it fully develops. A plan, project, relationship, idea, or new identity is interrupted, rejected, or cannot be carried to term. The focus is on unrealized potential and the grief or relief around it.",
+  "positive": "A necessary ending. Stopping something that would have drained you or grown in the wrong direction.",
+  "negative": "Loss, guilt, and mourning for what could have been. Fear that you sabotaged your own future.",
+  "jungian": "A creative process halted by conflict between ego and unconscious. New life was forming but the psyche was not ready to sustain it.",
+  "dream_architecture": "Who makes the decision in the dream, you or someone else? That shows whether this ending feels chosen or forced upon you.",
+  "keywords": ["ending", "interruption", "potential", "loss", "decision"]
+},
+{
+  "term": "Above",
+  "meaning": "Being above, looking from above, or something positioned over you. It is about perspective, aspiration, status, and rising beyond the immediate mess.",
+  "positive": "Clarity and vision. You can see the whole pattern instead of being trapped inside it.",
+  "negative": "Superiority, detachment, or feeling looked down on. Rising above can become avoiding the body and real emotion.",
+  "jungian": "Movement toward consciousness. The ego seeks a higher vantage point, but must not cut itself off from the depths below.",
+  "dream_architecture": "How high are you and can you get down safely? Floating too high with no way back signals inflation or dissociation.",
+  "keywords": ["perspective", "aspiration", "height", "status", "clarity"]
+},
+{
+  "term": "Abroad",
+  "meaning": "Foreign land, foreign people, and unfamiliar rules. You are outside your normal territory, which can feel like freedom or like you do not belong anywhere.",
+  "positive": "Expansion, learning, and discovering parts of yourself that your home environment never allowed.",
+  "negative": "Alienation, escapism, and running to a new place while carrying the same inner problem with you.",
+  "jungian": "Encounter with the Other. The foreign country is a foreign complex in your own psyche asking to be understood, not feared.",
+  "dream_architecture": "Do you speak the language or are you lost and mute? Language shows whether you can communicate with this unfamiliar part of yourself.",
+  "keywords": ["foreign travel", "expansion", "alienation", "freedom", "unknown"]
+},
+{
+  "term": "Abscess",
+  "meaning": "A swollen, infected pocket under the skin. Something painful has been sealed in instead of cleaned out: resentment, grief, a secret, or an untreated emotional wound building pressure.",
+  "positive": "The body of the dream is forcing a release. Once it drains, healing can actually begin.",
+  "negative": "Avoidance until it bursts. Ignoring a problem in a relationship or in yourself until it becomes toxic.",
+  "jungian": "Unintegrated material demanding attention. What is repressed does not disappear, it festers in a contained complex.",
+  "dream_architecture": "Where is the abscess on the body? Face is shame and image, hand is work and action, leg is direction in life. Location tells you where the infection lives.",
+  "keywords": ["infection", "pressure", "resentment", "wound", "release"]
+},
+{
+  "term": "Absence",
+  "meaning": "Someone or something important is missing. The dream is built around an empty chair, an empty room, or a person who should be there and is not. It highlights longing and the shape loss leaves behind.",
+  "positive": "Space. An absence can clear room for a new person, role, or identity to enter.",
+  "negative": "Grief, abandonment fear, and filling the void with fantasy instead of facing the reality of the loss.",
+  "jungian": "An absent figure is still psychically present. The complex continues to act even when the real person is gone.",
+  "dream_architecture": "What exactly is empty? A bed, a house, a photo with a face missing? The object shows which area of life feels hollow.",
+  "keywords": ["missing", "void", "longing", "loss", "emptiness"]
+},
+{
+  "term": "Absentmindedness",
+  "meaning": "Forgetting, losing track, zoning out, or missing what is right in front of you. Your attention is being pulled somewhere else, usually inward or toward a worry you are not naming.",
+  "positive": "A needed mental break. The mind refuses more input because it is processing something deeper.",
+  "negative": "Overload, avoidance, and neglect. Practical life suffers because you are not truly present for it.",
+  "jungian": "The ego temporarily eclipsed by unconscious contents. Energy has withdrawn from the outer world to deal with an inner conflict.",
+  "dream_architecture": "What did you forget: keys, a child, an appointment, your own name? The forgotten object is usually the exact responsibility your psyche is resisting.",
+  "keywords": ["distraction", "forgetting", "overload", "attention", "avoidance"]
+},
+{
+  "term": "Absinthe",
+  "meaning": "The green intoxicating drink linked to artists, temptation, and altered perception. It promises inspiration and escape, but at a cost to clarity and control.",
+  "positive": "Creative loosening. A desire to see the world differently and break rigid, sober patterns of thinking.",
+  "negative": "Seduction by illusion, addiction, and chasing a high or a person who makes you lose yourself.",
+  "jungian": "Dissolution of ego boundaries. The spirit in the bottle is a false spirit, ecstasy without integration.",
+  "dream_architecture": "Who offers you the glass and do you drink willingly? The offerer is often the part of you or the person in life who tempts you toward escape.",
+  "keywords": ["intoxication", "temptation", "creativity", "illusion", "addiction"]
+}
+]
